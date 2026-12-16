@@ -1,4 +1,5 @@
 import logging
+from decimal import Decimal
 from pathlib import Path
 import re
 from typing import Dict, List, Optional, Tuple
@@ -87,12 +88,39 @@ def _cell(cells: List[str], columns: Dict[str, int], field: str) -> str:
     return cells[index] if index is not None and index < len(cells) else ""
 
 
+def _is_financial_value_cell(value: str) -> bool:
+    if not re.search(r"\d|%", value):
+        return False
+    without_currency = re.sub(r"\b(?:TL|TRY|USD|EUR)\b", "", value, flags=re.IGNORECASE)
+    return not re.search(r"[^\d\s.,%/()+\-]", without_currency)
+
+
 def _source_date(value: str) -> Optional[str]:
     matches = list(re.finditer(
         r"(?<!\d)(\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{4})(?!\d)",
         value,
     ))
     return normalize_date(matches[-1].group(1)) if matches else None
+
+
+def _section_category(text: str) -> Optional[str]:
+    categories = (
+        ("EFT", r"(?<!\w)eft(?!\w)|elektronik fon transfer"),
+        ("FAST", r"(?<!\w)fast(?!\w)"),
+        ("Havale", r"(?<!\w)havale(?!\w)"),
+        ("Credit Card", r"kredi kart[ıi]"),
+        ("Cash Withdrawal", r"para çekme|nakit çekim"),
+        ("Account", r"hesap işletim|hesap isletim|vadesiz|mevduat"),
+    )
+    for category, pattern in categories:
+        if re.search(pattern, text, re.IGNORECASE):
+            return category
+    return None
+
+
+def _section_code(text: str) -> Optional[str]:
+    match = re.match(r"\s*(\d+(?:\.\d+)+)", text)
+    return match.group(1) if match else None
 
 
 def extract_tables_as_records(
@@ -126,6 +154,8 @@ def extract_tables_as_records(
         if table_columns:
             active_columns_by_width[width] = table_columns
         columns = active_columns_by_width.get(width, {})
+        section_category: Optional[str] = None
+        section_category_code: Optional[str] = None
         for row in table:
             cleaned = [_clean_cell(cell) for cell in row]
             if not any(cleaned):
@@ -148,6 +178,15 @@ def extract_tables_as_records(
             description = _row_description(cleaned, columns)
             if not description:
                 continue
+            row_code = _section_code(description)
+            if (
+                section_category_code
+                and row_code
+                and row_code != section_category_code
+                and not row_code.startswith(f"{section_category_code}.")
+            ):
+                section_category = None
+                section_category_code = None
 
             minimum_amounts = parse_monetary_amounts(_cell(cleaned, columns, "minimum_fee"))
             maximum_amounts = parse_monetary_amounts(_cell(cleaned, columns, "maximum_fee"))
@@ -158,6 +197,7 @@ def extract_tables_as_records(
                 _cell(cleaned, columns, "maximum_percentage_fee")
             )
             has_bounds = "minimum_fee" in columns or "maximum_fee" in columns
+            percentage: Optional[Decimal] = None
 
             if has_bounds:
                 currencies = list(dict.fromkeys(
@@ -175,17 +215,25 @@ def extract_tables_as_records(
                     for currency in currencies
                 ]
                 percentage_values = list(dict.fromkeys(minimum_rates + maximum_rates))
-                percentage = (
-                    percentage_values[0]
-                    if len(percentage_values) == 1
-                    else None
-                )
             else:
-                amounts = parse_monetary_amounts(raw_text)
+                description_index = next(
+                    (index for index, cell in enumerate(cleaned) if cell == description),
+                    None,
+                )
+                price_text = (
+                    " | ".join(
+                        cell
+                        for index, cell in enumerate(cleaned)
+                        if index != description_index and _is_financial_value_cell(cell)
+                    )
+                    if description_index is not None
+                    else raw_text
+                )
+                amounts = list(dict.fromkeys(parse_monetary_amounts(price_text)))
                 if not amounts:
                     amounts = [(None, None)]
                 amount_rows = [(amount, None, currency) for amount, currency in amounts]
-                percentage_values = parse_percentage_values(raw_text)
+                percentage_values = parse_percentage_values(price_text)
                 percentage = percentage_values[0] if percentage_values else None
                 minimum_rates = []
                 maximum_rates = []
@@ -198,6 +246,10 @@ def extract_tables_as_records(
                 re.search(r"\b(ücretsiz|ücret alınmaz|ücret alınmayacaktır)\b", raw_text, re.IGNORECASE)
             )
             if not has_price and not explicitly_free:
+                category = _section_category(raw_text)
+                if category:
+                    section_category = category
+                    section_category_code = row_code
                 continue
 
             conditions = _cell(cleaned, columns, "conditions") or None
@@ -208,6 +260,7 @@ def extract_tables_as_records(
                 records.append(
                     FinancialRecord(
                         bank=bank,
+                        category=section_category,
                         description=description,
                         fee=None if has_bounds else minimum_fee,
                         currency=currency,

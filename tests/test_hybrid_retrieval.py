@@ -1,12 +1,35 @@
 from math import isclose
 import json
 from pathlib import Path
-from typing import List
+from typing import Dict, List, Sequence
+
+import pytest
 
 from app.ingestion.schemas import FinancialRecord
 from app.retrieval.bm25_index import BM25Index, BM25SearchResult
-from app.retrieval.hybrid_retriever import HybridRetriever, reciprocal_rank_fusion
+from app.retrieval.hybrid_retriever import (
+    HybridRetriever,
+    HybridSearchResult,
+    reciprocal_rank_fusion,
+)
 from app.retrieval.vector_store import ChromaVectorStore
+
+
+class StubReranker:
+    def __init__(self):
+        self.calls = 0
+
+    def score(
+        self,
+        query: str,
+        candidates: Sequence[HybridSearchResult],
+    ) -> Dict[str, float]:
+        self.calls += 1
+        assert query == "FAST"
+        return {
+            candidate.record_id: float(candidate.metadata["bank"] == "Garanti BBVA")
+            for candidate in candidates
+        }
 
 
 class DirectionalEmbeddingService:
@@ -103,6 +126,7 @@ def test_hybrid_retriever_fuses_semantic_and_keyword_results(tmp_path: Path):
     assert results[0].record_id == "akbank_v1_0"
     assert results[0].metadata["page"] == 4
     assert results[0].score > 0
+    assert all(result.reranker_score is None for result in results)
 
     filtered_results = retriever.search("FAST", limit=2, bank="Garanti BBVA")
     assert [result.record_id for result in filtered_results] == ["garanti_v1_0"]
@@ -141,3 +165,42 @@ def test_hybrid_retriever_restores_bm25_and_backfills_vector_store(tmp_path: Pat
 
     assert [result.record_id for result in results] == ["akbank_v1_0"]
     assert results[0].metadata["bank"] == "Akbank"
+
+
+def test_optional_reranker_runs_only_when_enabled(tmp_path: Path):
+    vector_store = ChromaVectorStore(
+        embedding_service=DirectionalEmbeddingService(),
+        persist_directory=tmp_path,
+    )
+    reranker = StubReranker()
+    retriever = HybridRetriever(
+        vector_store,
+        candidate_limit=2,
+        reranker=reranker,
+        reranker_enabled=True,
+    )
+    retriever.index_records(
+        [make_record("akbank_v1", "Akbank", "FAST anlık para transferi")]
+    )
+    retriever.index_records(
+        [make_record("garanti_v1", "Garanti BBVA", "FAST transfer ücreti")]
+    )
+
+    results = retriever.search("FAST", limit=1)
+
+    assert reranker.calls == 1
+    assert results[0].record_id == "garanti_v1_0"
+    assert results[0].reranker_score == 1.0
+    assert results[0].score > 0
+
+
+def test_enabled_reranking_requires_a_separate_reranker(tmp_path: Path):
+    vector_store = ChromaVectorStore(
+        embedding_service=DirectionalEmbeddingService(),
+        persist_directory=tmp_path,
+    )
+    with pytest.raises(ValueError, match="no separate reranker"):
+        HybridRetriever(
+            vector_store=vector_store,
+            reranker_enabled=True,
+        )

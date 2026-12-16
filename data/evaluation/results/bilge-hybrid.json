@@ -1,0 +1,4428 @@
+{
+  "experiment": "bilge-hybrid",
+  "dataset_version": 1,
+  "metrics": {
+    "case_count": 40,
+    "answerable_case_count": 32,
+    "unsupported_case_count": 8,
+    "expected_record_count": 39,
+    "hit_at_5": 0.9487179487179487,
+    "mean_reciprocal_rank": 0.7273504273504273,
+    "citation_accuracy": 0.7692307692307693,
+    "structured_record_accuracy": 0.5641025641025641,
+    "retrieval_latency_ms": 1816.491540425093,
+    "abstention_accuracy": 1.0
+  },
+  "results": [
+    {
+      "case_id": "eft-akbank-low",
+      "query": "Akbank 8.300 TL ve altı EFT işlem ücreti nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.1 8.300 TL ve Altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "7.97",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_68",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        }
+      ],
+      "latency_ms": 1880.4705000002286,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.25,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-akbank-middle",
+      "query": "Akbank tarifesinde 8.300,01 ile 399.000 TL arası EFT ücreti kaç TL?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "15.96",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_69",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_70",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_71",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_75",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
+        }
+      ],
+      "latency_ms": 2308.191699994495,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-akbank-high",
+      "query": "Akbank'ta 399.000 TL üzerindeki EFT transferinin ücreti nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.3 399.000 TL üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "199.41",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_73",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_74",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        }
+      ],
+      "latency_ms": 1868.3285000006435,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-garanti-low",
+      "query": "Garanti BBVA EFT 8.300 TL altı işlem ücreti ne kadar?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 2,
+        "description": "8.300 TL ve altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "7.97",
+        "maximum_fee": "7.97",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_51",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_48",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_52",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1858.5987000042223,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-garanti-middle",
+      "query": "Garanti BBVA 8.300,01-399.000 TL arası EFT ücreti nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300,01-399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "15.96",
+        "maximum_fee": "15.96",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_52",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_49",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_53",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 2087.5262999979896,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-garanti-high",
+      "query": "Garanti BBVA'da 399.000 TL üzeri EFT işlem bedeli nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "399.000,01 TL ve üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "199.41",
+        "maximum_fee": "199.41",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_50",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_53",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_52",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1876.396300001943,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "fast-garanti-low",
+      "query": "Garanti BBVA FAST 8.300 TL'ye kadar transfer ücreti nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_79",
+        "bank": "Garanti BBVA",
+        "category": "FAST",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "FAST İşlemleri (0-8.300 TL)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "7.97",
+        "maximum_fee": "7.97",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_79",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "FAST İşlemleri (0-8.300 TL)"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_80",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "FAST İşlemleri (8.300,01-399.000 TL)"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_57",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        }
+      ],
+      "latency_ms": 1879.9938000011025,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "fast-garanti-middle",
+      "query": "Garanti BBVA 8.300,01-399.000 TL FAST transferinden ne kadar ücret alıyor?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_80",
+        "bank": "Garanti BBVA",
+        "category": "FAST",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "FAST İşlemleri (8.300,01-399.000 TL)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "15.96",
+        "maximum_fee": "15.96",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_80",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "FAST İşlemleri (8.300,01-399.000 TL)"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_79",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "FAST İşlemleri (0-8.300 TL)"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_52",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_49",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 2240.374499997415,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "havale-akbank-low",
+      "query": "Akbank 8.300 TL altı havale işlemi ücreti nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_84",
+        "bank": "Akbank",
+        "category": "Havale",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 16,
+        "description": "4.3.2.3.1 8.300 TL ve Altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "19.94",
+        "maximum_fee": "19.94",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        }
+      ],
+      "latency_ms": 1710.988200000429,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "havale-garanti-low",
+      "query": "Garanti BBVA tarifesinde düşük tutarlı havale ücreti kaç TL?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300 TL ve altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "19.94",
+        "maximum_fee": "19.94",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_57",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 1804.553299996769,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-akbank-sgk",
+      "query": "Akbank kredi kartıyla SGK primi ödemesinde asgari ücret ve komisyon oranı nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_95",
+        "bank": "Akbank",
+        "category": "Credit Card",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 19,
+        "description": "4.5.3 Anlık / Talimatlı ve www.sgk.gov.tr Aracılığıyla Kredi Kartından SGK Prim Ödemesi",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "0.95",
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "3.33",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_95",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 19,
+          "description": "4.5.3 Anlık / Talimatlı ve www.sgk.gov.tr Aracılığıyla Kredi Kartından SGK Prim Ödemesi"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.2 Gelen Fon Transferi"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_87",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.3.1 Giden Fon Transferi"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_10",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 3,
+          "description": "1.3.3 Gayrinakdi Kredi – Dönem Ücreti"
+        }
+      ],
+      "latency_ms": 1890.3078999937861,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-akbank-pos",
+      "query": "Akbank peşin kredi kartı üye işyeri komisyon oranı kaç?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_111",
+        "bank": "Akbank",
+        "category": "Credit Card",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 22,
+        "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "3.39",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_112",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.2 Üye İşyeri Ücreti Peşin (Banka Kartı)"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_128",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.1.3 Üye İşyeri Ücreti Peşin (Yurt Dışı Kartlar)"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.2 Gelen Fon Transferi"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_129",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.1.4 Üye İşyeri Ücreti (Kapalı Devre Kart Sistemleri)"
+        }
+      ],
+      "latency_ms": 1584.8416000008,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-akbank-blocked",
+      "query": "Akbank kredi kartı bloke çözüm ücreti oranı nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_130",
+        "bank": "Akbank",
+        "category": "Credit Card",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 23,
+        "description": "5.2.2.1 Bloke Çözüm Ücreti (Kredi Kartı)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "30.51",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_130",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.2.1 Bloke Çözüm Ücreti (Kredi Kartı)"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_131",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.2.2 Bloke Çözüm Ücreti (Banka Kartı)"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_112",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.2 Üye İşyeri Ücreti Peşin (Banka Kartı)"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_138",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 24,
+          "description": "6.2.1 Bloke POS Alacağının Vadeli Mal ve Hizmet Alımında Kullanılması"
+        }
+      ],
+      "latency_ms": 1598.3115000053658,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-garanti-annual",
+      "query": "Garanti BBVA ticari ana kartın yıllık üyelik ücreti hangi aralıktadır?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+        "bank": "Garanti BBVA",
+        "category": "Credit Card",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 4,
+        "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "0.00",
+        "maximum_fee": "7100",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_105",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "POS Yazılım/Donanım/Bakım Ücreti - Sanal POS"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_110",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.2.1.4 Üye İşyeri Ücreti Peşin (Yurt dışı Kartlar)"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_123",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.2. Taahhüt"
+        }
+      ],
+      "latency_ms": 1701.4330999954836,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-garanti-incoming",
+      "query": "Garanti BBVA kredi kartına gelen uluslararası transfer komisyonu nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116",
+        "bank": "Garanti BBVA",
+        "category": "Credit Card",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 4,
+        "description": "Kredi Kartına Gelen Uluslararası Para Transferi",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": "3.00",
+        "maximum_percentage_fee": "3.00",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Kredi Kartına Gelen Uluslararası Para Transferi"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_37",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Ödeme Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_73",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "Uluslararası Fon Transferi Sorgulama/Mesajlaşma Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_117",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Kredi Kartı ile Gönderilen Uluslararası Para Transferi"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        }
+      ],
+      "latency_ms": 1623.5126000028686,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-garanti-outgoing",
+      "query": "Garanti BBVA kredi kartından yurt dışına para gönderme ücretleri nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_117",
+        "bank": "Garanti BBVA",
+        "category": "Credit Card",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 4,
+        "description": "Kredi Kartı ile Gönderilen Uluslararası Para Transferi",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "15.00",
+        "maximum_fee": "40.00",
+        "percentage_fee": null,
+        "minimum_percentage_fee": "1.50",
+        "maximum_percentage_fee": "2.00",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Kredi Kartına Gelen Uluslararası Para Transferi"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_115",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Nakit Avans Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_110",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.2.1.4 Üye İşyeri Ücreti Peşin (Yurt dışı Kartlar)"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        }
+      ],
+      "latency_ms": 1774.5314999992843,
+      "hit_at_5": false,
+      "reciprocal_rank": 0.0,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-akbank-sgk-paraphrase",
+      "query": "Akbank tarifesinde kartla SGK prim ödemesinin alt sınırı ve yüzdesi nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_95",
+        "bank": "Akbank",
+        "category": "Credit Card",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 19,
+        "description": "4.5.3 Anlık / Talimatlı ve www.sgk.gov.tr Aracılığıyla Kredi Kartından SGK Prim Ödemesi",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "0.95",
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "3.33",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_95",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 19,
+          "description": "4.5.3 Anlık / Talimatlı ve www.sgk.gov.tr Aracılığıyla Kredi Kartından SGK Prim Ödemesi"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_4",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 2,
+          "description": "1.3.1 Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_112",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.2 Üye İşyeri Ücreti Peşin (Banka Kartı)"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 22,
+          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
+        }
+      ],
+      "latency_ms": 1849.3438000004971,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-garanti-annual-paraphrase",
+      "query": "Garanti ticari kredi kartı asıl kart için yıllık ücret alt ve üst limiti nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+        "bank": "Garanti BBVA",
+        "category": "Credit Card",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 4,
+        "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "0.00",
+        "maximum_fee": "7100",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 1983.5476000007475,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-allocation",
+      "query": "Garanti BBVA ticari kredi tahsis ücreti hangi oranda alınır?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.1.1.1 Kredi Tahsis",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "0.20",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_123",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.2. Taahhüt"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.2 Taahhüde Uymama"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_5",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.1 Taahhüt"
+        }
+      ],
+      "latency_ms": 1615.7438999944134,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-utilization",
+      "query": "Garanti BBVA Türk lirası nakdi kredi kullandırım komisyonu nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_1",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.1.1.2 Kredi Kullandırım (Türk Lirası Cinsinden Krediler)",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "1.10",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_1",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.2 Kredi Kullandırım (Türk Lirası Cinsinden Krediler)"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_121",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.1.2 Kredi Kullandırım"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_2",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.3 Kredi Kullandırım (Yabancı Para Cinsinden Krediler)"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_125",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.3.1.1.1 Nakdi Kredi Erken Ödeme (Türk Lirası Krediler)"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_11",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.4.1.2.1 Nakdi Kredi Erken Kapama (Türk Lirası Krediler)"
+        }
+      ],
+      "latency_ms": 1668.2371999995667,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-letter",
+      "query": "Garanti BBVA itibar veya referans mektubu düzenleme bedeli nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_3",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "İtibar/Niyet/Referans Mektubu Düzenleme Ücreti",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "4000",
+        "maximum_fee": "4000",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_3",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "İtibar/Niyet/Referans Mektubu Düzenleme Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_85",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "3.7.1.3 Özel Nitelikli Çek Düzenleme"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_84",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "3.7.1.2 Çek Düzenleme"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_86",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "Çek İade Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        }
+      ],
+      "latency_ms": 1836.6266999946674,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-restructure",
+      "query": "Garanti BBVA kredi yapılandırma ücretinin asgari tutarı ve oranı kaçtır?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_4",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği Ücreti",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "2600",
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "15.0",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_4",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_122",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.1. Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        }
+      ],
+      "latency_ms": 1673.39229999925,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-commitment",
+      "query": "Garanti BBVA taahhüt ücretinin oranı nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_5",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.3.2.1 Taahhüt",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "3.0",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_5",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.1 Taahhüt"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_123",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.2. Taahhüt"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.2 Taahhüde Uymama"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_124",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.3. Taahhüde Uymama"
+        }
+      ],
+      "latency_ms": 1671.268099998997,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-commitment-breach",
+      "query": "Garanti BBVA taahhüde uymama halinde uygulanan komisyon oranı nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.3.2.2 Taahhüde Uymama",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "5.5",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_124",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.3. Taahhüde Uymama"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.2 Taahhüde Uymama"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_112",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Bloke Çözüm Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_118",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Özel Sistem Uyumlu Ekstreler"
+        }
+      ],
+      "latency_ms": 1755.8779000028153,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-statement",
+      "query": "Garanti BBVA ticari hesap basılı ekstresinin gönderim bedeli kaç TL?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_81",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "Basılı Ekstre Gönderimi",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "49.99",
+        "maximum_fee": "49.99",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_81",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "Basılı Ekstre Gönderimi"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_113",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Ekstre Gönderim Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_118",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Özel Sistem Uyumlu Ekstreler"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_86",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "Çek İade Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
+        }
+      ],
+      "latency_ms": 2065.8962999950745,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-low",
+      "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.1 8.300 TL ve Altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "7.97",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        }
+      ],
+      "latency_ms": 1872.096099999908,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.25,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-low",
+      "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 2,
+        "description": "8.300 TL ve altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "7.97",
+        "maximum_fee": "7.97",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_51",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_48",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_52",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1926.1297999983071,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-middle",
+      "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "15.96",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.2 Gelen Fon Transferi"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.3 Ödeme Kuruluşları Üzerinden"
+        }
+      ],
+      "latency_ms": 1777.377600003092,
+      "hit_at_5": false,
+      "reciprocal_rank": 0.0,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-middle",
+      "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300,01-399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "15.96",
+        "maximum_fee": "15.96",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_48",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_51",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_49",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1818.3143999995082,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.2,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-high",
+      "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.3 399.000 TL üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "199.41",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_73",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_74",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.3 399.000 TL üstü"
+        }
+      ],
+      "latency_ms": 1971.2968000021647,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-high",
+      "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "399.000,01 TL ve üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "199.41",
+        "maximum_fee": "199.41",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_50",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_53",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_52",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1934.2506999964826,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-low",
+      "query": "Akbank ve Garanti BBVA düşük tutarlı havale ücretleri ne kadar?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_84",
+        "bank": "Akbank",
+        "category": "Havale",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 16,
+        "description": "4.3.2.3.1 8.300 TL ve Altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "19.94",
+        "maximum_fee": "19.94",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.3 Ödeme Kuruluşları Üzerinden"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_133",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.3.2. Havale ile mal ve hizmet bedelinin tahsil edildiği işlemler"
+        }
+      ],
+      "latency_ms": 1784.8649000006844,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-low",
+      "query": "Akbank ve Garanti BBVA düşük tutarlı havale ücretleri ne kadar?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300 TL ve altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "19.94",
+        "maximum_fee": "19.94",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_57",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 2066.17499999993,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-middle",
+      "query": "8.300,01-399.000 TL havale diliminde Akbank ile Garanti BBVA'yı karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_85",
+        "bank": "Akbank",
+        "category": "Havale",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 16,
+        "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "39.88",
+        "maximum_fee": "39.88",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_69",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_70",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_78",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.2 8.300,01 - 399.000 TL arası"
+        }
+      ],
+      "latency_ms": 2338.694799997029,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-middle",
+      "query": "8.300,01-399.000 TL havale diliminde Akbank ile Garanti BBVA'yı karşılaştır.",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300,01-399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "39.88",
+        "maximum_fee": "39.88",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_58",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 2243.6226999998325,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-high",
+      "query": "Akbank ve Garanti BBVA'da 399.000 TL üstü havale ücreti nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_86",
+        "bank": "Akbank",
+        "category": "Havale",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 16,
+        "description": "4.3.2.3.3 399.000 TL üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "398.84",
+        "maximum_fee": "398.84",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_73",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_74",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_83",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.2.3 399.000 TL üstü"
+        }
+      ],
+      "latency_ms": 1999.6148999998695,
+      "hit_at_5": true,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-high",
+      "query": "Akbank ve Garanti BBVA'da 399.000 TL üstü havale ücreti nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "399.000,01 TL ve üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "398.84",
+        "maximum_fee": "398.84",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_56",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1923.0928999968455,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-loan-allocation",
+      "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_0",
+        "bank": "Akbank",
+        "category": "Other Banking Fees",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 1,
+        "description": "1.1.1.1 Kredi Tahsis Ücreti",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": "0.20",
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_26",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 6,
+          "description": "2.1.1.1 Kredi Tahsis Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_0",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 12,
+          "description": "3.4.1 İhracat Faktoring Garanti Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_31",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 7,
+          "description": "2.2.4. Gayrinakdi Kredi - Garantörlük Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_27",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 6,
+          "description": "2.1.1.2 Kredi Kullandırım Ücreti"
+        }
+      ],
+      "latency_ms": 1612.3951000045054,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-loan-allocation",
+      "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.1.1.1 Kredi Tahsis",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "0.20",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_8",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Garantörlük Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        }
+      ],
+      "latency_ms": 1728.4913000039523,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "unsupported-bitcoin",
+      "query": "Akbank Bitcoin alım satım işlem ücreti nedir?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.3 Ödeme Kuruluşları Üzerinden"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_93",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 18,
+          "description": "4.3.4.2 Diğer Banka"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_90",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 18,
+          "description": "4.3.3.5 Uluslararası Fon Transferi Sorgulama/Mesajlaşma Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_22",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Aval/Kabul Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_28",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 7,
+          "description": "2.2.2.1 Taahhüt"
+        }
+      ],
+      "latency_ms": 1482.3045000011916,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-ethereum",
+      "query": "Garanti BBVA Ethereum transfer komisyonu kaç TL?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_119",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Güvenli Ödeme Sistemi"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_31",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Peşin İhracat Komisyonu"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_33",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Vesaik Dosya Açılış Komisyonu"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_30",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "İhracat Mal Mukabili Komisyonu"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_93",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 18,
+          "description": "4.3.4.2 Diğer Banka"
+        }
+      ],
+      "latency_ms": 1524.3919999993523,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-nft",
+      "query": "Akbank NFT saklama hizmeti için ne kadar ücret alıyor?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_69",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_70",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_71",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_75",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1649.4826999987708,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-defi",
+      "query": "Garanti BBVA DeFi staking işlem komisyonu nedir?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_119",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Güvenli Ödeme Sistemi"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_28",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 7,
+          "description": "2.2.2.1 Taahhüt"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 12,
+          "description": "3.4.1 İhracat Faktoring Garanti Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_137",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 24,
+          "description": "6.1.2 Garantili Ödeme Sistemi (Dijital Ödeme Garantisi Sistemi)"
+        }
+      ],
+      "latency_ms": 1601.0327999974834,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-crypto-wallet",
+      "query": "Akbank kripto cüzdanından para çekme ücreti kaç?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_63",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 13,
+          "description": "4.2.1.2.1 Günlük Limit Üzeri Para Çekme"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_64",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 13,
+          "description": "4.2.1.2.1 Günlük Limit Üzeri Para Çekme"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_41",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Günlük Limit Üzeri Para Çekme"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_43",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Para Çekme/Yatırma/Borç ödeme"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_84",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "3.7.1.2 Çek Düzenleme"
+        }
+      ],
+      "latency_ms": 1601.454499999818,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-token",
+      "query": "Garanti BBVA token listeleme ücretini söyler misin?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_115",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Nakit Avans Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_31",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 7,
+          "description": "2.2.4. Gayrinakdi Kredi - Garantörlük Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_86",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "Çek İade Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_2",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 2,
+          "description": "1.1.2 İtibar/Niyet/Refarans Mektubu Düzenleme Ücreti"
+        }
+      ],
+      "latency_ms": 1613.4697000015876,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-mining",
+      "query": "Akbank kripto madenciliği transfer ücreti nedir?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_37",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Ödeme Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_93",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 18,
+          "description": "4.3.4.2 Diğer Banka"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_130",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.2.1 Bloke Çözüm Ücreti (Kredi Kartı)"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_22",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Aval/Kabul Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_131",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 23,
+          "description": "5.2.2.2 Bloke Çözüm Ücreti (Banka Kartı)"
+        }
+      ],
+      "latency_ms": 1519.9517000000924,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    },
+    {
+      "case_id": "unsupported-stablecoin",
+      "query": "Garanti BBVA USDT yatırma ve çekme ücretleri nelerdir?",
+      "expected_record": null,
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_43",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "Para Çekme/Yatırma/Borç ödeme"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_63",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 13,
+          "description": "4.2.1.2.1 Günlük Limit Üzeri Para Çekme"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_64",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 13,
+          "description": "4.2.1.2.1 Günlük Limit Üzeri Para Çekme"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_86",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "Çek İade Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_115",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Nakit Avans Ücreti"
+        }
+      ],
+      "latency_ms": 1578.303700000106,
+      "hit_at_5": null,
+      "reciprocal_rank": null,
+      "citation_correct": null,
+      "structured_record_correct": null,
+      "abstained": true,
+      "abstention_correct": true
+    }
+  ],
+  "failures": [
+    {
+      "case_id": "eft-akbank-low",
+      "query": "Akbank 8.300 TL ve altı EFT işlem ücreti nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.1 8.300 TL ve Altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "7.97",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_68",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        }
+      ],
+      "latency_ms": 1880.4705000002286,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.25,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-akbank-middle",
+      "query": "Akbank tarifesinde 8.300,01 ile 399.000 TL arası EFT ücreti kaç TL?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "15.96",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_69",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_70",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_71",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_75",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
+        }
+      ],
+      "latency_ms": 2308.191699994495,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "eft-akbank-high",
+      "query": "Akbank'ta 399.000 TL üzerindeki EFT transferinin ücreti nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.3 399.000 TL üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "199.41",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_73",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_74",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        }
+      ],
+      "latency_ms": 1868.3285000006435,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "havale-garanti-low",
+      "query": "Garanti BBVA tarifesinde düşük tutarlı havale ücreti kaç TL?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300 TL ve altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "19.94",
+        "maximum_fee": "19.94",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_57",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 1804.553299996769,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "card-garanti-outgoing",
+      "query": "Garanti BBVA kredi kartından yurt dışına para gönderme ücretleri nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_117",
+        "bank": "Garanti BBVA",
+        "category": "Credit Card",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 4,
+        "description": "Kredi Kartı ile Gönderilen Uluslararası Para Transferi",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "15.00",
+        "maximum_fee": "40.00",
+        "percentage_fee": null,
+        "minimum_percentage_fee": "1.50",
+        "maximum_percentage_fee": "2.00",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Kredi Kartına Gelen Uluslararası Para Transferi"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_115",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Nakit Avans Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_110",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.2.1.4 Üye İşyeri Ücreti Peşin (Yurt dışı Kartlar)"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        }
+      ],
+      "latency_ms": 1774.5314999992843,
+      "hit_at_5": false,
+      "reciprocal_rank": 0.0,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-allocation",
+      "query": "Garanti BBVA ticari kredi tahsis ücreti hangi oranda alınır?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.1.1.1 Kredi Tahsis",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "0.20",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_123",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.2. Taahhüt"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.2 Taahhüde Uymama"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_5",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.1 Taahhüt"
+        }
+      ],
+      "latency_ms": 1615.7438999944134,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-restructure",
+      "query": "Garanti BBVA kredi yapılandırma ücretinin asgari tutarı ve oranı kaçtır?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_4",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği Ücreti",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "2600",
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "15.0",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_4",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_122",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.1. Yapılandırma, Temdit/Ödeme Planı ve Faiz Değişikliği"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        }
+      ],
+      "latency_ms": 1673.39229999925,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "other-garanti-commitment-breach",
+      "query": "Garanti BBVA taahhüde uymama halinde uygulanan komisyon oranı nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.3.2.2 Taahhüde Uymama",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "5.5",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_124",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 5,
+          "description": "6.2.3. Taahhüde Uymama"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.3.2.2 Taahhüde Uymama"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_112",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Bloke Çözüm Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_118",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Özel Sistem Uyumlu Ekstreler"
+        }
+      ],
+      "latency_ms": 1755.8779000028153,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-low",
+      "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.1 8.300 TL ve Altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "7.97",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        }
+      ],
+      "latency_ms": 1872.096099999908,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.25,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-middle",
+      "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "15.96",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.2 Gelen Fon Transferi"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 17,
+          "description": "4.3.3.3 Ödeme Kuruluşları Üzerinden"
+        }
+      ],
+      "latency_ms": 1777.377600003092,
+      "hit_at_5": false,
+      "reciprocal_rank": 0.0,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-middle",
+      "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+        "bank": "Garanti BBVA",
+        "category": "EFT",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300,01-399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "15.96",
+        "maximum_fee": "15.96",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 2,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_48",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_51",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_49",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1818.3143999995082,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.2,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-eft-high",
+      "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "bank": "Akbank",
+        "category": "EFT",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 14,
+        "description": "4.3.1.1.3 399.000 TL üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": "199.41",
+        "currency": "TRY",
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_73",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_74",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.2.3 399.000 TL üstü"
+        }
+      ],
+      "latency_ms": 1971.2968000021647,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-low",
+      "query": "Akbank ve Garanti BBVA düşük tutarlı havale ücretleri ne kadar?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300 TL ve altı",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "19.94",
+        "maximum_fee": "19.94",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_54",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_57",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300 TL ve altı"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 2066.17499999993,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-middle",
+      "query": "8.300,01-399.000 TL havale diliminde Akbank ile Garanti BBVA'yı karşılaştır.",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "8.300,01-399.000 TL arası",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "39.88",
+        "maximum_fee": "39.88",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_58",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        }
+      ],
+      "latency_ms": 2243.6226999998325,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-havale-high",
+      "query": "Akbank ve Garanti BBVA'da 399.000 TL üstü havale ücreti nedir?",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62",
+        "bank": "Garanti BBVA",
+        "category": "Havale",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 3,
+        "description": "399.000,01 TL ve üstü",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": "TRY",
+        "minimum_fee": "398.84",
+        "maximum_fee": "398.84",
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_59",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_56",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "399.000,01 TL ve üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_55",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 3,
+          "description": "8.300,01-399.000 TL arası"
+        }
+      ],
+      "latency_ms": 1923.0928999968455,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "citation_correct": true,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-loan-allocation",
+      "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "akbank_ticari_ucret_masraf_v1_0",
+        "bank": "Akbank",
+        "category": "Other Banking Fees",
+        "document_id": "akbank_ticari_ucret_masraf_v1",
+        "page": 1,
+        "description": "1.1.1.1 Kredi Tahsis Ücreti",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": "0.20",
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": null,
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "akbank_ticari_ucret_masraf_v1_26",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 6,
+          "description": "2.1.1.1 Kredi Tahsis Ücreti"
+        },
+        {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_0",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis Ücreti"
+        },
+        {
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 12,
+          "description": "3.4.1 İhracat Faktoring Garanti Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_31",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 7,
+          "description": "2.2.4. Gayrinakdi Kredi - Garantörlük Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_27",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 6,
+          "description": "2.1.1.2 Kredi Kullandırım Ücreti"
+        }
+      ],
+      "latency_ms": 1612.3951000045054,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    },
+    {
+      "case_id": "compare-loan-allocation",
+      "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.",
+      "expected_record": {
+        "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+        "bank": "Garanti BBVA",
+        "category": "Other Banking Fees",
+        "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+        "page": 1,
+        "description": "1.1.1.1 Kredi Tahsis",
+        "channel": null,
+        "transaction_type": null,
+        "fee": null,
+        "currency": null,
+        "minimum_fee": null,
+        "maximum_fee": null,
+        "percentage_fee": null,
+        "minimum_percentage_fee": null,
+        "maximum_percentage_fee": "0.20",
+        "conditions": null
+      },
+      "retrieved": [
+        {
+          "rank": 1,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_120",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "6.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 2,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.1 Kredi Tahsis"
+        },
+        {
+          "rank": 3,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_8",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Garantörlük Ücreti"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        }
+      ],
+      "latency_ms": 1728.4913000039523,
+      "hit_at_5": true,
+      "reciprocal_rank": 0.5,
+      "citation_correct": false,
+      "structured_record_correct": false,
+      "abstained": null,
+      "abstention_correct": null
+    }
+  ]
+}

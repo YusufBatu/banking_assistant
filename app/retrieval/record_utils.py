@@ -24,7 +24,7 @@ def record_metadata(record: FinancialRecord) -> Dict[str, Any]:
     values = record.model_dump(mode="python")
     metadata: Dict[str, Any] = {}
     for key, value in values.items():
-        if value is None or key in {"description", "raw_text"}:
+        if value is None or key == "raw_text":
             continue
         if isinstance(value, Decimal):
             metadata[key] = format(value, "f")

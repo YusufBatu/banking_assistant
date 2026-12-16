@@ -158,6 +158,10 @@ def normalize_record(record: FinancialRecord, _index: int) -> FinancialRecord:
             "currency": record.currency or currency,
             "percentage_fee": record.percentage_fee
             if record.percentage_fee is not None or has_percentage_bounds
-            else percentage,
+            else (
+                percentage
+                if record.fee is None and not has_fee_bounds
+                else None
+            ),
         }
     )

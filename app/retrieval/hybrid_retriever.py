@@ -1,9 +1,12 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+import math
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Protocol, Sequence, Set
 
+from app.core.config import settings
 from app.ingestion.schemas import FinancialRecord
 from app.retrieval.bm25_index import BM25Index
+from app.retrieval.reranker import CandidateReranker
 from app.retrieval.vector_store import ChromaVectorStore
 
 
@@ -21,6 +24,7 @@ class HybridSearchResult:
     text: str
     metadata: Dict[str, Any]
     score: float
+    reranker_score: Optional[float] = None
 
 
 def reciprocal_rank_fusion(
@@ -71,6 +75,8 @@ class HybridRetriever:
         bm25_index: Optional[BM25Index] = None,
         candidate_limit: int = 20,
         rank_constant: int = 60,
+        reranker: Optional[CandidateReranker] = None,
+        reranker_enabled: Optional[bool] = None,
     ) -> None:
         if candidate_limit < 1:
             raise ValueError("Candidate limit must be at least 1.")
@@ -80,6 +86,16 @@ class HybridRetriever:
         self.bm25_index = bm25_index or BM25Index()
         self.candidate_limit = candidate_limit
         self.rank_constant = rank_constant
+        self.reranker = reranker
+        self.reranker_enabled = (
+            settings.reranker_enabled
+            if reranker_enabled is None
+            else reranker_enabled
+        )
+        if self.reranker_enabled and self.reranker is None:
+            raise ValueError(
+                "Reranking is enabled, but no separate reranker implementation is configured."
+            )
 
     def index_records(self, records: Sequence[FinancialRecord]) -> int:
         """Index one document in both retrieval systems."""
@@ -155,8 +171,33 @@ class HybridRetriever:
             limit=candidate_limit,
             **filters,
         )
-        return reciprocal_rank_fusion(
+        fusion_limit = candidate_limit if self.reranker_enabled else limit
+        fused_results = reciprocal_rank_fusion(
             [semantic_results, keyword_results],
-            limit=limit,
+            limit=fusion_limit,
             rank_constant=self.rank_constant,
         )
+        if not self.reranker_enabled:
+            return fused_results
+
+        if self.reranker is None:
+            raise RuntimeError("Reranker configuration changed after retriever initialization.")
+        reranker_scores = self.reranker.score(query, fused_results)
+        candidate_ids = {candidate.record_id for candidate in fused_results}
+        if set(reranker_scores) != candidate_ids:
+            raise ValueError("Reranker must return exactly one score for every candidate.")
+        if any(not math.isfinite(score) for score in reranker_scores.values()):
+            raise ValueError("Reranker scores must be finite numbers.")
+
+        reranked_results = [
+            replace(candidate, reranker_score=float(reranker_scores[candidate.record_id]))
+            for candidate in fused_results
+        ]
+        reranked_results.sort(
+            key=lambda result: (
+                -reranker_scores[result.record_id],
+                -result.score,
+                result.record_id,
+            )
+        )
+        return reranked_results[:limit]

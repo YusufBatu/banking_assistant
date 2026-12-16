@@ -9,6 +9,7 @@ from app.ingestion.normalizer import (
     normalize_category,
     normalize_channel,
     normalize_date,
+    normalize_record,
     parse_monetary_amounts,
     parse_monetary_value,
 )
@@ -46,6 +47,29 @@ def test_parse_monetary_value():
         (Decimal("500"), "USD"),
         (Decimal("500"), "EUR"),
     ]
+
+
+def test_normalization_does_not_promote_condition_percentage_to_fee_rate():
+    record = FinancialRecord(
+        bank="Garanti BBVA",
+        description="8.300 TL ve altı",
+        minimum_fee=Decimal("7.97"),
+        maximum_fee=Decimal("7.97"),
+        currency="TRY",
+        document_id="garanti_v1",
+        filename="tarife.pdf",
+        page=2,
+        raw_text=(
+            "7.97 TL | 7.97 TL | Kredi kartından yapılan EFT işlemine "
+            "ek olarak %1 nakit avans ücreti uygulanır."
+        ),
+    )
+
+    normalized = normalize_record(record, 0)
+
+    assert normalized.minimum_fee == Decimal("7.97")
+    assert normalized.maximum_fee == Decimal("7.97")
+    assert normalized.percentage_fee is None
 
 
 def test_document_manager_dedup_versioning_and_delete(tmp_path: Path):

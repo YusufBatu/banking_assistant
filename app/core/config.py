@@ -1,4 +1,5 @@
 from pathlib import Path
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,6 +21,7 @@ class Settings(BaseSettings):
 
     reranker_enabled: bool = False
     reranker_device: str = "cpu"
+    max_upload_size_mb: int = Field(default=25, ge=1, le=100)
 
     model_config = SettingsConfigDict(
         env_file=".env",
