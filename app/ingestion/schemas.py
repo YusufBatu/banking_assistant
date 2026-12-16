@@ -16,11 +16,14 @@ class FinancialRecord(BaseModel):
     minimum_fee: Optional[Decimal] = None
     maximum_fee: Optional[Decimal] = None
     percentage_fee: Optional[Decimal] = None
+    minimum_percentage_fee: Optional[Decimal] = None
+    maximum_percentage_fee: Optional[Decimal] = None
     conditions: Optional[str] = None
     document_id: str
     filename: str
     page: int = Field(..., ge=1)
     publication_date: Optional[str] = None
     effective_date: Optional[str] = None
+    source_updated_date: Optional[str] = None
     record_type: str = "table_row"
     raw_text: str

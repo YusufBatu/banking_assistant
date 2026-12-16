@@ -7,7 +7,7 @@ from app.embeddings.embedding_service import EmbeddingService
 
 def test_embedding_service_unit_mocked():
     mock_model = MagicMock()
-    mock_model.get_sentence_embedding_dimension.return_value = 2048
+    mock_model.get_embedding_dimension.return_value = 2048
     mock_model.encode_document.return_value = np.ones((2, 2048), dtype=np.float32)
     mock_model.encode_query.return_value = np.ones((1, 2048), dtype=np.float32)
 

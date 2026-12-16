@@ -26,3 +26,9 @@ Swagger arayüzü: `http://127.0.0.1:8000/docs`
 `ChromaVectorStore` normalize edilmiş `FinancialRecord` kayıtlarını yerel ChromaDB koleksiyonunda kalıcı olarak saklar. Her belgeyi `index_records(records)` ile indeksleyin; tek çağrıdaki kayıtlar aynı `document_id` değerini taşımalıdır. `search()` banka, kategori, kanal, belge kimliği ve yürürlük tarihi filtrelerini destekler; sonuçlarda kaynak dosya ve sayfa metaverisi bulunur.
 
 Vektörler yapılandırılmış Bilge embedding modeliyle üretilir. Koleksiyon model adı ve embedding boyutunu kaydeder; uyumsuz modelle erişim reddedilir. ChromaDB dizini `CHROMA_DB_DIR` ayarıyla belirlenir (varsayılan: `db/`).
+
+## Hibrit arama (Faz 7)
+
+`HybridRetriever` aynı normalize edilmiş kayıtları BM25 ve ChromaDB'de indeksler; iki arama listesini Reciprocal Rank Fusion ile birleştirir. Her arama bileşeni bağımsız kullanılabilir ve aynı banka, kategori, kanal, belge ve tarih filtrelerini uygular. BM25 indeksi bellektedir ve uygulama başlangıcında işlenmiş kayıtlardan otomatik oluşturulur.
+
+Uygulama başlangıcında kayıt defterindeki henüz işlenmemiş PDF'ler doğrulanıp yeniden işlenir ve iki arama indeksine eklenir. Bu ilk açılışta Bilge modelinin yüklenmesi ve embedding üretimi nedeniyle zaman alabilir. PDF'de bulunan güncelleme tarihi `source_updated_date` olarak saklanır; açıkça sağlanmadıkça yürürlük tarihi olarak kabul edilmez.

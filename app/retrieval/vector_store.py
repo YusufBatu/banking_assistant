@@ -1,6 +1,4 @@
 from dataclasses import dataclass
-from datetime import date
-from decimal import Decimal
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
@@ -10,6 +8,8 @@ from chromadb.errors import NotFoundError
 from app.core.config import settings
 from app.embeddings.embedding_service import EmbeddingService
 from app.ingestion.schemas import FinancialRecord
+from app.retrieval.filters import SearchFilters
+from app.retrieval.record_utils import record_metadata, record_text
 
 
 @dataclass(frozen=True)
@@ -64,47 +64,6 @@ class ChromaVectorStore:
         self._collection = collection
         return collection
 
-    @staticmethod
-    def _record_text(record: FinancialRecord) -> str:
-        raw_text = record.raw_text.strip()
-        description = record.description.strip()
-        if raw_text and description.casefold() not in raw_text.casefold():
-            return f"{description}\n{raw_text}"
-        return raw_text or description
-
-    @staticmethod
-    def _record_metadata(record: FinancialRecord) -> Dict[str, Any]:
-        values = record.model_dump(mode="python")
-        metadata: Dict[str, Any] = {}
-        for key, value in values.items():
-            if value is None or key in {"description", "raw_text"}:
-                continue
-            if isinstance(value, Decimal):
-                metadata[key] = format(value, "f")
-            elif isinstance(value, (str, int, float, bool)):
-                metadata[key] = value
-            else:
-                metadata[key] = str(value)
-        if record.effective_date is not None:
-            metadata["effective_date_ordinal"] = ChromaVectorStore._date_ordinal(
-                record.effective_date,
-                "effective_date",
-            )
-        return metadata
-
-    @staticmethod
-    def _date_ordinal(value: str, field_name: str) -> int:
-        try:
-            return date.fromisoformat(value).toordinal()
-        except ValueError as exc:
-            raise ValueError(f"{field_name} must be an ISO date (YYYY-MM-DD).") from exc
-
-    @staticmethod
-    def _validate_date(value: Optional[str], field_name: str) -> None:
-        if value is None:
-            return
-        ChromaVectorStore._date_ordinal(value, field_name)
-
     def index_records(self, records: Sequence[FinancialRecord]) -> int:
         """Upsert one document's records and remove records no longer in that document."""
         if not records:
@@ -115,8 +74,8 @@ class ChromaVectorStore:
             raise ValueError("All records in one indexing operation must share a document_id.")
 
         document_id = records[0].document_id
-        texts = [self._record_text(record) for record in records]
-        metadatas = [self._record_metadata(record) for record in records]
+        texts = [record_text(record) for record in records]
+        metadatas = [record_metadata(record) for record in records]
         collection = self._get_collection()
         embeddings = self.embedding_service.embed_documents(texts)
         if len(embeddings) != len(records):
@@ -152,6 +111,9 @@ class ChromaVectorStore:
         effective_date: Optional[str] = None,
         effective_date_from: Optional[str] = None,
         effective_date_to: Optional[str] = None,
+        source_updated_date: Optional[str] = None,
+        source_updated_date_from: Optional[str] = None,
+        source_updated_date_to: Optional[str] = None,
     ) -> List[VectorSearchResult]:
         """Search semantically, optionally restricting results by record metadata."""
         if not query or not query.strip():
@@ -159,42 +121,18 @@ class ChromaVectorStore:
         if limit < 1:
             raise ValueError("Search limit must be at least 1.")
 
-        self._validate_date(effective_date, "effective_date")
-        self._validate_date(effective_date_from, "effective_date_from")
-        self._validate_date(effective_date_to, "effective_date_to")
-        if (
-            effective_date_from is not None
-            and effective_date_to is not None
-            and effective_date_from > effective_date_to
-        ):
-            raise ValueError("effective_date_from cannot be later than effective_date_to.")
-
-        clauses: List[Dict[str, Any]] = []
-        for key, value in (
-            ("bank", bank),
-            ("category", category),
-            ("channel", channel),
-            ("document_id", document_id),
-            ("effective_date", effective_date),
-        ):
-            if value is not None:
-                clauses.append({key: value})
-        if effective_date_from is not None:
-            clauses.append(
-                {
-                    "effective_date_ordinal": {
-                        "$gte": self._date_ordinal(effective_date_from, "effective_date_from")
-                    }
-                }
-            )
-        if effective_date_to is not None:
-            clauses.append(
-                {
-                    "effective_date_ordinal": {
-                        "$lte": self._date_ordinal(effective_date_to, "effective_date_to")
-                    }
-                }
-            )
+        filters = SearchFilters(
+            bank=bank,
+            category=category,
+            channel=channel,
+            document_id=document_id,
+            effective_date=effective_date,
+            effective_date_from=effective_date_from,
+            effective_date_to=effective_date_to,
+            source_updated_date=source_updated_date,
+            source_updated_date_from=source_updated_date_from,
+            source_updated_date_to=source_updated_date_to,
+        )
 
         collection = self._get_collection()
         query_embedding = self.embedding_service.embed_query(query)
@@ -202,16 +140,10 @@ class ChromaVectorStore:
         if len(query_embedding) != dimension:
             raise ValueError(f"Query embedding must have dimension {dimension}.")
 
-        where: Optional[Dict[str, Any]] = None
-        if len(clauses) == 1:
-            where = clauses[0]
-        elif clauses:
-            where = {"$and": clauses}
-
         result = collection.query(
             query_embeddings=[query_embedding],
             n_results=limit,
-            where=where,
+            where=filters.to_chroma_where(),
             include=["documents", "metadatas", "distances"],
         )
         ids = result["ids"][0]
@@ -241,3 +173,11 @@ class ChromaVectorStore:
         if self._collection is None:
             self._collection = collection
         return len(existing_ids)
+
+    def has_document(self, document_id: str) -> bool:
+        """Check whether a document is indexed without loading the embedding model."""
+        try:
+            collection = self._client.get_collection(name=self.collection_name)
+        except NotFoundError:
+            return False
+        return bool(collection.get(where={"document_id": document_id})["ids"])

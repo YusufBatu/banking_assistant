@@ -1,6 +1,7 @@
+from datetime import date
 from decimal import Decimal, InvalidOperation
 import re
-from typing import Optional, Tuple
+from typing import List, Optional, Tuple
 
 from app.ingestion.schemas import FinancialRecord
 
@@ -27,6 +28,13 @@ CHANNEL_KEYWORDS = [
     ("ATM", ("atm", "paramatik")),
 ]
 
+_AMOUNT_PATTERN = re.compile(
+    r"(?<![\w.,])(?P<amount>(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?))"
+    r"\s*(?P<currency>TL|TRY|USD|EUR)\b",
+    re.IGNORECASE,
+)
+_PERCENTAGE_PATTERN = re.compile(r"%\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*%")
+
 
 def normalize_bank_name(bank: str) -> str:
     key = re.sub(r"\s+", " ", bank.strip().lower())
@@ -50,17 +58,65 @@ def normalize_channel(text: str) -> Optional[str]:
 
 
 def normalize_date(date_str: Optional[str]) -> Optional[str]:
-    """Normalize DD.MM.YYYY or YYYY-MM-DD to ISO YYYY-MM-DD."""
+    """Normalize a valid DD.MM.YYYY, DD/MM/YYYY, or ISO date."""
     if not date_str or not date_str.strip():
         return None
     s = date_str.strip()
-    if re.match(r"^\d{4}-\d{2}-\d{2}$", s):
-        return s
-    m = re.match(r"^(\d{2})[./](\d{2})[./](\d{4})$", s)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        try:
+            return date.fromisoformat(s).isoformat()
+        except ValueError as exc:
+            raise ValueError(f"Invalid date: {date_str}") from exc
+    m = re.fullmatch(r"(\d{1,2})[./](\d{1,2})[./](\d{4})", s)
     if m:
         day, month, year = m.groups()
-        return f"{year}-{month}-{day}"
-    return s
+        try:
+            return date(int(year), int(month), int(day)).isoformat()
+        except ValueError as exc:
+            raise ValueError(f"Invalid date: {date_str}") from exc
+    raise ValueError(f"Unsupported date format: {date_str}")
+
+
+def _parse_decimal(raw_num: str) -> Decimal:
+    if "," in raw_num and "." in raw_num:
+        if raw_num.rfind(",") > raw_num.rfind("."):
+            normalized = raw_num.replace(".", "").replace(",", ".")
+        else:
+            normalized = raw_num.replace(",", "")
+    elif "," in raw_num:
+        normalized = raw_num.replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", raw_num):
+        normalized = raw_num.replace(".", "")
+    else:
+        normalized = raw_num
+    return Decimal(normalized)
+
+
+def parse_monetary_amounts(text: str) -> List[Tuple[Decimal, str]]:
+    """Parse every currency-tagged amount while preserving Turkish separators."""
+    amounts: List[Tuple[Decimal, str]] = []
+    for match in _AMOUNT_PATTERN.finditer(text):
+        try:
+            amount = _parse_decimal(match.group("amount"))
+        except InvalidOperation:
+            continue
+        currency = match.group("currency").upper()
+        if currency == "TL":
+            currency = "TRY"
+        amounts.append((amount, currency))
+    return amounts
+
+
+def parse_percentage_values(text: str) -> List[Decimal]:
+    """Parse all percentages in text, including multiple tariff rates."""
+    percentages: List[Decimal] = []
+    for match in _PERCENTAGE_PATTERN.finditer(text):
+        raw_pct = (match.group(1) or match.group(2)).replace(",", ".")
+        try:
+            percentages.append(Decimal(raw_pct))
+        except InvalidOperation:
+            continue
+    return percentages
 
 
 def parse_monetary_value(text: str) -> Tuple[Optional[Decimal], Optional[str], Optional[Decimal]]:
@@ -71,40 +127,24 @@ def parse_monetary_value(text: str) -> Tuple[Optional[Decimal], Optional[str], O
     if not text or not text.strip():
         return None, None, None
 
-    pct_match = re.search(r"%\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s*%", text)
-    percentage: Optional[Decimal] = None
-    if pct_match:
-        raw_pct = (pct_match.group(1) or pct_match.group(2)).replace(",", ".")
-        try:
-            percentage = Decimal(raw_pct)
-        except InvalidOperation:
-            percentage = None
-
+    amounts = parse_monetary_amounts(text)
+    percentages = parse_percentage_values(text)
     curr_match = re.search(r"\b(TL|TRY|USD|EUR)\b", text, re.IGNORECASE)
     currency = "TRY" if curr_match and curr_match.group(1).upper() in ("TL", "TRY") else (
         curr_match.group(1).upper() if curr_match else None
     )
-
-    amt_match = re.search(r"(\d{1,3}(?:\.\d{3})*,\d+|\d+(?:[.,]\d+)?)\s*(?:TL|TRY|USD|EUR)\b", text, re.IGNORECASE)
-    fee: Optional[Decimal] = None
-    if amt_match:
-        raw_num = amt_match.group(1)
-        if "," in raw_num and "." in raw_num:
-            raw_num = raw_num.replace(".", "").replace(",", ".")
-        elif "," in raw_num:
-            raw_num = raw_num.replace(",", ".")
-        try:
-            fee = Decimal(raw_num)
-        except InvalidOperation:
-            fee = None
-
-    return fee, currency, percentage
+    fee = amounts[0][0] if amounts else None
+    return fee, currency, percentages[0] if percentages else None
 
 
-def normalize_record(record: FinancialRecord, index: int) -> FinancialRecord:
+def normalize_record(record: FinancialRecord, _index: int) -> FinancialRecord:
     """Return a normalized copy of FinancialRecord with deterministic record_id."""
     combined = f"{record.description} {record.raw_text}"
     fee, currency, percentage = parse_monetary_value(record.raw_text)
+    has_fee_bounds = record.minimum_fee is not None or record.maximum_fee is not None
+    has_percentage_bounds = (
+        record.minimum_percentage_fee is not None or record.maximum_percentage_fee is not None
+    )
 
     return record.model_copy(
         update={
@@ -113,8 +153,11 @@ def normalize_record(record: FinancialRecord, index: int) -> FinancialRecord:
             "channel": record.channel or normalize_channel(combined),
             "publication_date": normalize_date(record.publication_date),
             "effective_date": normalize_date(record.effective_date),
-            "fee": record.fee if record.fee is not None else fee,
+            "source_updated_date": normalize_date(record.source_updated_date),
+            "fee": record.fee if record.fee is not None else (None if has_fee_bounds else fee),
             "currency": record.currency or currency,
-            "percentage_fee": record.percentage_fee if record.percentage_fee is not None else percentage,
+            "percentage_fee": record.percentage_fee
+            if record.percentage_fee is not None or has_percentage_bounds
+            else percentage,
         }
     )

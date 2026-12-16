@@ -67,7 +67,7 @@ class EmbeddingService:
     @property
     def embedding_dimension(self) -> int:
         model = self.load()
-        dim = model.get_sentence_embedding_dimension()
+        dim = model.get_embedding_dimension()
         if dim is None:
             raise ValueError("Model did not report an embedding dimension.")
         return int(dim)

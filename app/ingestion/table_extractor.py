@@ -1,9 +1,14 @@
 import logging
 from pathlib import Path
 import re
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 import pdfplumber
 
+from app.ingestion.normalizer import (
+    normalize_date,
+    parse_monetary_amounts,
+    parse_percentage_values,
+)
 from app.ingestion.schemas import FinancialRecord
 
 logger = logging.getLogger(__name__)
@@ -14,6 +19,80 @@ def _clean_cell(cell: Optional[str]) -> str:
     if cell is None:
         return ""
     return re.sub(r"\s+", " ", str(cell)).strip()
+
+
+def _column_map(table: List[List[Optional[str]]]) -> Dict[str, int]:
+    headings = {
+        "hizmet türü": "description",
+        "asgari tutar": "minimum_fee",
+        "asgari oran": "minimum_percentage_fee",
+        "azami tutar": "maximum_fee",
+        "azami oran": "maximum_percentage_fee",
+        "açıklama": "conditions",
+        "güncelleme tarihi": "source_updated_date",
+    }
+    for row in table:
+        mapping = {
+            headings[cell.casefold()]: index
+            for index, value in enumerate(row)
+            if (cell := _clean_cell(value).casefold()) in headings
+        }
+        if "minimum_fee" in mapping or "maximum_fee" in mapping:
+            price_columns = [
+                mapping[key]
+                for key in (
+                    "minimum_fee",
+                    "minimum_percentage_fee",
+                    "maximum_fee",
+                    "maximum_percentage_fee",
+                )
+                if key in mapping
+            ]
+            if "conditions" not in mapping and price_columns:
+                conditions_index = max(price_columns) + 1
+                if conditions_index < len(row):
+                    mapping["conditions"] = conditions_index
+            return mapping
+    return {}
+
+
+def _row_description(cells: List[str], columns: Dict[str, int]) -> str:
+    candidates: List[str] = []
+    description_index = columns.get("description")
+    if description_index is not None and description_index < len(cells):
+        candidates.append(cells[description_index])
+
+    price_columns = [
+        columns[key]
+        for key in ("minimum_fee", "maximum_fee", "minimum_percentage_fee", "maximum_percentage_fee")
+        if key in columns
+    ]
+    stop_index = min(price_columns) if price_columns else len(cells)
+    candidates.extend(cells[:stop_index])
+
+    for candidate in candidates:
+        if not candidate or re.fullmatch(r"\d+(?:\.\d+)+", candidate):
+            continue
+        if re.search(r"[^\W\d_]", candidate, flags=re.UNICODE):
+            return candidate
+
+    non_empty = [cell for cell in cells if cell]
+    if non_empty and re.fullmatch(r"\d+(?:\.\d+)+", non_empty[0]) and len(non_empty) > 1:
+        return non_empty[1]
+    return non_empty[0] if non_empty else ""
+
+
+def _cell(cells: List[str], columns: Dict[str, int], field: str) -> str:
+    index = columns.get(field)
+    return cells[index] if index is not None and index < len(cells) else ""
+
+
+def _source_date(value: str) -> Optional[str]:
+    matches = list(re.finditer(
+        r"(?<!\d)(\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{4})(?!\d)",
+        value,
+    ))
+    return normalize_date(matches[-1].group(1)) if matches else None
 
 
 def extract_tables_as_records(
@@ -27,7 +106,7 @@ def extract_tables_as_records(
     if not pdf_path.exists():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
-    records: List[FinancialRecord] = []
+    page_tables: List[Tuple[int, List[List[Optional[str]]]]] = []
     with pdfplumber.open(pdf_path) as pdf:
         for page_idx, page in enumerate(pdf.pages, start=1):
             try:
@@ -35,28 +114,117 @@ def extract_tables_as_records(
             except Exception as exc:
                 logger.error("Table extraction failed on page %d of '%s': %s", page_idx, pdf_path.name, exc)
                 continue
+            page_tables.extend((page_idx, table) for table in tables)
 
-            for table in tables:
-                for row in table:
-                    cleaned = [_clean_cell(c) for c in row]
-                    non_empty = [c for c in cleaned if c]
-                    if not non_empty:
-                        continue
+    active_columns_by_width: Dict[int, Dict[str, int]] = {}
+    records: List[FinancialRecord] = []
+    for page_idx, table in page_tables:
+        if not table:
+            continue
+        width = len(table[0])
+        table_columns = _column_map(table)
+        if table_columns:
+            active_columns_by_width[width] = table_columns
+        columns = active_columns_by_width.get(width, {})
+        for row in table:
+            cleaned = [_clean_cell(cell) for cell in row]
+            if not any(cleaned):
+                continue
+            if any(cell.casefold() in {
+                "hizmet türü",
+                "asgari tutar",
+                "asgari oran",
+                "azami tutar",
+                "azami oran",
+                "açıklama",
+                "güncelleme tarihi",
+            } for cell in cleaned):
+                continue
 
-                    raw_text = " | ".join(non_empty)
-                    description = non_empty[1] if len(non_empty) >= 2 and re.match(r"^\d+(\.\d+)+$", non_empty[0]) else non_empty[0]
+            raw_text = " | ".join(cell for cell in cleaned if cell)
+            if re.search(r"çerez|tümünü kabul et", raw_text, re.IGNORECASE):
+                continue
 
-                    records.append(
-                        FinancialRecord(
-                            bank=bank,
-                            description=description,
-                            document_id=document_id,
-                            filename=pdf_path.name,
-                            page=page_idx,
-                            publication_date=publication_date,
-                            effective_date=effective_date,
-                            record_type="table_row",
-                            raw_text=raw_text,
-                        )
+            description = _row_description(cleaned, columns)
+            if not description:
+                continue
+
+            minimum_amounts = parse_monetary_amounts(_cell(cleaned, columns, "minimum_fee"))
+            maximum_amounts = parse_monetary_amounts(_cell(cleaned, columns, "maximum_fee"))
+            minimum_rates = parse_percentage_values(
+                _cell(cleaned, columns, "minimum_percentage_fee")
+            )
+            maximum_rates = parse_percentage_values(
+                _cell(cleaned, columns, "maximum_percentage_fee")
+            )
+            has_bounds = "minimum_fee" in columns or "maximum_fee" in columns
+
+            if has_bounds:
+                currencies = list(dict.fromkeys(
+                    [currency for _, currency in minimum_amounts]
+                    + [currency for _, currency in maximum_amounts]
+                ))
+                if not currencies:
+                    currencies = [None]
+                amount_rows = [
+                    (
+                        next((amount for amount, curr in minimum_amounts if curr == currency), None),
+                        next((amount for amount, curr in maximum_amounts if curr == currency), None),
+                        currency,
                     )
+                    for currency in currencies
+                ]
+                percentage_values = list(dict.fromkeys(minimum_rates + maximum_rates))
+                percentage = (
+                    percentage_values[0]
+                    if len(percentage_values) == 1
+                    else None
+                )
+            else:
+                amounts = parse_monetary_amounts(raw_text)
+                if not amounts:
+                    amounts = [(None, None)]
+                amount_rows = [(amount, None, currency) for amount, currency in amounts]
+                percentage_values = parse_percentage_values(raw_text)
+                percentage = percentage_values[0] if percentage_values else None
+                minimum_rates = []
+                maximum_rates = []
+
+            has_price = any(
+                amount is not None or maximum is not None
+                for amount, maximum, _ in amount_rows
+            ) or bool(minimum_rates or maximum_rates or percentage_values)
+            explicitly_free = bool(
+                re.search(r"\b(ücretsiz|ücret alınmaz|ücret alınmayacaktır)\b", raw_text, re.IGNORECASE)
+            )
+            if not has_price and not explicitly_free:
+                continue
+
+            conditions = _cell(cleaned, columns, "conditions") or None
+            source_updated_date = _source_date(
+                _cell(cleaned, columns, "source_updated_date")
+            ) or _source_date(raw_text)
+            for minimum_fee, maximum_fee, currency in amount_rows:
+                records.append(
+                    FinancialRecord(
+                        bank=bank,
+                        description=description,
+                        fee=None if has_bounds else minimum_fee,
+                        currency=currency,
+                        minimum_fee=minimum_fee if has_bounds else None,
+                        maximum_fee=maximum_fee if has_bounds else None,
+                        percentage_fee=percentage,
+                        minimum_percentage_fee=minimum_rates[0] if minimum_rates else None,
+                        maximum_percentage_fee=maximum_rates[0] if maximum_rates else None,
+                        conditions=conditions,
+                        document_id=document_id,
+                        filename=pdf_path.name,
+                        page=page_idx,
+                        publication_date=publication_date,
+                        effective_date=effective_date,
+                        source_updated_date=source_updated_date,
+                        record_type="table_row",
+                        raw_text=raw_text,
+                    )
+                )
     return records
