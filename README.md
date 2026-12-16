@@ -20,3 +20,9 @@ pytest
 
 Sağlık kontrolü: `GET http://127.0.0.1:8000/health`
 Swagger arayüzü: `http://127.0.0.1:8000/docs`
+
+## Semantik vektör arama (Faz 6)
+
+`ChromaVectorStore` normalize edilmiş `FinancialRecord` kayıtlarını yerel ChromaDB koleksiyonunda kalıcı olarak saklar. Her belgeyi `index_records(records)` ile indeksleyin; tek çağrıdaki kayıtlar aynı `document_id` değerini taşımalıdır. `search()` banka, kategori, kanal, belge kimliği ve yürürlük tarihi filtrelerini destekler; sonuçlarda kaynak dosya ve sayfa metaverisi bulunur.
+
+Vektörler yapılandırılmış Bilge embedding modeliyle üretilir. Koleksiyon model adı ve embedding boyutunu kaydeder; uyumsuz modelle erişim reddedilir. ChromaDB dizini `CHROMA_DB_DIR` ayarıyla belirlenir (varsayılan: `db/`).
