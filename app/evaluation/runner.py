@@ -99,7 +99,7 @@ def evaluate(
             latencies.append(latency_ms)
             abstained: Optional[bool] = None
             if answerer is not None:
-                abstained = answerer.answer(case.query).status == "not_found"
+                abstained = answerer.answer(case.query).status != "answered"
                 unsupported_count += 1
                 correct_abstentions += int(abstained)
             results.append(

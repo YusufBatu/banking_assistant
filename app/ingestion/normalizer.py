@@ -22,7 +22,7 @@ CATEGORY_KEYWORDS = [
 ]
 
 CHANNEL_KEYWORDS = [
-    ("Mobile", ("mobil", "akbank mobil", "garanti bbva mobil", "cep")),
+    ("Mobile", ("mobil", "mobile", "akbank mobil", "garanti bbva mobil", "cep")),
     ("Internet", ("internet", "web", "dijital")),
     ("Branch", ("şube", "sube", "gişe")),
     ("ATM", ("atm", "paramatik")),
@@ -150,7 +150,7 @@ def normalize_record(record: FinancialRecord, _index: int) -> FinancialRecord:
         update={
             "bank": normalize_bank_name(record.bank),
             "category": record.category or normalize_category(combined),
-            "channel": record.channel or normalize_channel(combined),
+            "channel": record.channel or normalize_channel(record.description),
             "publication_date": normalize_date(record.publication_date),
             "effective_date": normalize_date(record.effective_date),
             "source_updated_date": normalize_date(record.source_updated_date),

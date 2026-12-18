@@ -124,7 +124,7 @@ class HybridRetriever:
         for record in records:
             records_by_document.setdefault(record.document_id, []).append(record)
         for document_id, document_records in records_by_document.items():
-            if self.vector_store.has_document(document_id):
+            if self.vector_store.document_is_current(document_records):
                 continue
             self.vector_store.index_records(document_records)
         return len(records)

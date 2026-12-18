@@ -94,6 +94,28 @@ def test_bm25_search_filters_and_replaces_document_records():
     assert index.delete_document("akbank_v1") == 1
 
 
+def test_bm25_searches_normalized_bank_category_and_channel_metadata():
+    index = BM25Index()
+    index.index_records(
+        [
+            make_record(
+                "akbank_v1",
+                "Akbank",
+                "4.3.1.1.1 8.300 TL ve Altı",
+            )
+        ]
+    )
+
+    results = index.search(
+        "Akbank mobil EFT ücreti",
+        bank="Akbank",
+        category="EFT",
+        channel="Mobile",
+    )
+
+    assert [result.record_id for result in results] == ["akbank_v1_0"]
+
+
 def test_reciprocal_rank_fusion_is_deterministic_and_deduplicates():
     first = BM25SearchResult("first", "first text", {"page": 1}, 100.0)
     second = BM25SearchResult("second", "second text", {"page": 2}, 50.0)
@@ -165,6 +187,40 @@ def test_hybrid_retriever_restores_bm25_and_backfills_vector_store(tmp_path: Pat
 
     assert [result.record_id for result in results] == ["akbank_v1_0"]
     assert results[0].metadata["bank"] == "Akbank"
+
+
+def test_hybrid_retriever_reindexes_changed_record_text(tmp_path: Path):
+    processed_dir = tmp_path / "processed"
+    processed_dir.mkdir()
+    old_record = make_record("akbank_v1", "Akbank", "8.300 TL ve Altı")
+    vector_store = ChromaVectorStore(
+        embedding_service=DirectionalEmbeddingService(),
+        persist_directory=tmp_path / "db",
+    )
+    vector_store.index_records([old_record])
+
+    current_record = old_record.model_copy(
+        update={
+            "description": "8.300 TL ve Altı EFT",
+            "raw_text": "8.300 TL ve Altı EFT",
+        }
+    )
+    (processed_dir / "akbank_v1.json").write_text(
+        json.dumps(
+            [{"record_id": "akbank_v1_0", **current_record.model_dump(mode="json")}],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    retriever = HybridRetriever(vector_store)
+
+    retriever.load_processed_directory(processed_dir)
+
+    results = vector_store.search("EFT", bank="Akbank")
+    assert len(results) == 1
+    assert results[0].text == (
+        "Akbank EFT Mobile mobil mobile cep\n8.300 TL ve Altı EFT"
+    )
 
 
 def test_optional_reranker_runs_only_when_enabled(tmp_path: Path):

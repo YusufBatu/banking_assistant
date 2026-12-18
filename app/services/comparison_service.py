@@ -9,6 +9,11 @@ from app.ingestion.normalizer import normalize_bank_name, normalize_category, no
 from app.ingestion.schemas import FinancialRecord
 from app.services.answer_service import AnswerSource, HybridSearchProvider
 from app.services.evidence import has_fee_evidence, record_from_search_result
+from app.services.tariff_matching import (
+    amount_is_in_tier,
+    extract_query_amount,
+    extract_tier_band,
+)
 
 
 class BankFeeEvidence(BaseModel):
@@ -95,24 +100,49 @@ class FeeComparisonService:
 
     @staticmethod
     def _normalized_description(value: str) -> str:
-        without_tariff_number = re.sub(r"^\s*\d+(?:\.\d+)*\s*", "", value)
+        without_tariff_number = re.sub(r"^\s*\d+(?:\.\d+){2,}\s*", "", value)
         return " ".join(
             re.sub(r"[^\w\s]", " ", without_tariff_number.casefold()).split()
         )
 
     @staticmethod
-    def _fee_shape(record: FinancialRecord) -> Tuple[bool, ...]:
-        return tuple(
-            value is not None
-            for value in (
-                record.fee,
-                record.minimum_fee,
-                record.maximum_fee,
-                record.percentage_fee,
-                record.minimum_percentage_fee,
-                record.maximum_percentage_fee,
-            )
+    def _normalized_fee_values(
+        record: FinancialRecord,
+    ) -> Tuple[Optional[Decimal], ...]:
+        values = (
+            record.fee,
+            record.minimum_fee,
+            record.maximum_fee,
+            record.percentage_fee,
+            record.minimum_percentage_fee,
+            record.maximum_percentage_fee,
         )
+        if (
+            record.fee is None
+            and record.minimum_fee is not None
+            and record.minimum_fee == record.maximum_fee
+            and not any(
+                value is not None
+                for value in (
+                    record.percentage_fee,
+                    record.minimum_percentage_fee,
+                    record.maximum_percentage_fee,
+                )
+            )
+        ):
+            return (record.minimum_fee, None, None, None, None, None)
+        if (
+            record.percentage_fee is None
+            and record.minimum_percentage_fee is not None
+            and record.minimum_percentage_fee == record.maximum_percentage_fee
+            and not any(value is not None for value in values[:3])
+        ):
+            return (None, None, None, record.minimum_percentage_fee, None, None)
+        return values
+
+    @classmethod
+    def _fee_shape(cls, record: FinancialRecord) -> Tuple[bool, ...]:
+        return tuple(value is not None for value in cls._normalized_fee_values(record))
 
     @staticmethod
     def _currency(value: Optional[str]) -> Optional[str]:
@@ -194,6 +224,89 @@ class FeeComparisonService:
                 None,
             )
 
+        tier_records = [
+            record
+            for record in eligible
+            if record.document_id == selected.document_id
+            and record.category == selected.category
+            and (channel is None or record.channel == channel)
+            and self._currency(record.currency) == self._currency(selected.currency)
+            and extract_tier_band(record.description) is not None
+        ]
+        tier_bands = {
+            extract_tier_band(record.description)
+            for record in tier_records
+        }
+        if tier_records:
+            amount = extract_query_amount(query)
+            if amount is None and len(tier_bands) > 1:
+                return (
+                    BankFeeEvidence(
+                        bank=bank,
+                        status="ambiguous",
+                        category=category,
+                        channel=selected.channel,
+                        description=selected.description,
+                        reason="Ücret işlem tutarına göre değişiyor; işlem tutarını belirtin.",
+                    ),
+                    None,
+                )
+            if amount is None and channel is None:
+                fee_signatures = {
+                    (
+                        self._normalized_fee_values(record),
+                        record.currency,
+                        record.conditions,
+                        record.channel,
+                        record.transaction_type,
+                    )
+                    for record in tier_records
+                }
+                if len(fee_signatures) > 1:
+                    return (
+                        BankFeeEvidence(
+                            bank=bank,
+                            status="ambiguous",
+                            category=category,
+                            channel=None,
+                            description=selected.description,
+                            reason="Ücret işlem kanalına göre değişiyor; kanalı belirtin.",
+                        ),
+                        None,
+                    )
+            if amount is not None:
+                matching_tiers = []
+                for record in tier_records:
+                    tier = extract_tier_band(record.description)
+                    if tier is not None and amount_is_in_tier(amount, tier):
+                        matching_tiers.append(record)
+                fee_signatures = {
+                    (
+                        self._normalized_fee_values(record),
+                        record.currency,
+                        record.conditions,
+                        record.channel,
+                        record.transaction_type,
+                    )
+                    for record in matching_tiers
+                }
+                if not matching_tiers or len(fee_signatures) > 1:
+                    return (
+                        BankFeeEvidence(
+                            bank=bank,
+                            status="ambiguous",
+                            category=category,
+                            channel=selected.channel,
+                            description=selected.description,
+                            reason=(
+                                "Belirtilen tutar için tek bir ücret kaydı seçilemedi; "
+                                "kanal veya tarife koşulunu belirtin."
+                            ),
+                        ),
+                        None,
+                    )
+                selected = matching_tiers[0]
+
         source = AnswerSource(
             document_id=selected.document_id,
             filename=selected.filename,
@@ -271,11 +384,9 @@ class FeeComparisonService:
         if normalized_conditions(first_record.conditions) != normalized_conditions(second_record.conditions):
             return incompatible("Ücret koşulları aynı değil.")
 
-        amount_fields = (
-            first_record.fee,
-            first_record.minimum_fee,
-            first_record.maximum_fee,
-        )
+        first_values = cls._normalized_fee_values(first_record)
+        second_values = cls._normalized_fee_values(second_record)
+        amount_fields = first_values[:3]
         if any(value is not None for value in amount_fields):
             first_currency = cls._currency(first_record.currency)
             second_currency = cls._currency(second_record.currency)
@@ -299,26 +410,23 @@ class FeeComparisonService:
             second_bank=second.bank,
             status="comparable",
             currency=first_currency,
-            fee_difference=difference(first_record.fee, second_record.fee),
+            fee_difference=difference(first_values[0], second_values[0]),
             minimum_fee_difference=difference(
-                first_record.minimum_fee,
-                second_record.minimum_fee,
+                first_values[1],
+                second_values[1],
             ),
             maximum_fee_difference=difference(
-                first_record.maximum_fee,
-                second_record.maximum_fee,
+                first_values[2],
+                second_values[2],
             ),
-            percentage_fee_difference=difference(
-                first_record.percentage_fee,
-                second_record.percentage_fee,
-            ),
+            percentage_fee_difference=difference(first_values[3], second_values[3]),
             minimum_percentage_fee_difference=difference(
-                first_record.minimum_percentage_fee,
-                second_record.minimum_percentage_fee,
+                first_values[4],
+                second_values[4],
             ),
             maximum_percentage_fee_difference=difference(
-                first_record.maximum_percentage_fee,
-                second_record.maximum_percentage_fee,
+                first_values[5],
+                second_values[5],
             ),
         )
 
@@ -379,10 +487,18 @@ class FeeComparisonService:
             for first_index, second_index in combinations(range(len(banks)), 2)
         ]
         found_count = sum(entry.status == "found" for entry in bank_evidence)
+        ambiguous_count = sum(entry.status == "ambiguous" for entry in bank_evidence)
         comparable_count = sum(item.status == "comparable" for item in comparisons)
         if found_count == 0:
-            status: Literal["comparable", "partially_comparable", "not_comparable", "not_found"] = "not_found"
-            message = "Karşılaştırılabilir ücret bilgisi bulunamadı."
+            if ambiguous_count:
+                status: Literal["comparable", "partially_comparable", "not_comparable", "not_found"] = "not_comparable"
+                message = (
+                    "Tarife kayıtları bulundu; işlem tutarı, kanal veya para birimi "
+                    "netleşmeden karşılaştırma yapılamaz."
+                )
+            else:
+                status = "not_found"
+                message = "Karşılaştırılabilir ücret bilgisi bulunamadı."
         elif found_count < len(bank_evidence):
             status = "partially_comparable"
             message = "Bazı bankalar için ücret bilgisi bulunamadı veya belirsiz."

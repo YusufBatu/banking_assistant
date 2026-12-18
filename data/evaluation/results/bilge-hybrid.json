@@ -1,16 +1,16 @@
 {
   "experiment": "bilge-hybrid",
-  "dataset_version": 1,
+  "dataset_version": 2,
   "metrics": {
     "case_count": 40,
     "answerable_case_count": 32,
     "unsupported_case_count": 8,
     "expected_record_count": 39,
     "hit_at_5": 0.9487179487179487,
-    "mean_reciprocal_rank": 0.7273504273504273,
-    "citation_accuracy": 0.7692307692307693,
-    "structured_record_accuracy": 0.5641025641025641,
-    "retrieval_latency_ms": 1816.491540425093,
+    "mean_reciprocal_rank": 0.7722222222222223,
+    "citation_accuracy": 0.7948717948717948,
+    "structured_record_accuracy": 0.6410256410256411,
+    "retrieval_latency_ms": 2034.1426361689066,
     "abstention_accuracy": 1.0
   },
   "results": [
@@ -18,7 +18,7 @@
       "case_id": "eft-akbank-low",
       "query": "Akbank 8.300 TL ve altı EFT işlem ücreti nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "record_id": "akbank_ticari_ucret_masraf_v1_47",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -38,7 +38,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -46,40 +46,40 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_66",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "record_id": "akbank_ticari_ucret_masraf_v1_52",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.3.1 8.300 TL ve Altı"
         },
         {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_47",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
           "description": "4.3.1.1.1 8.300 TL ve Altı"
         },
         {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_68",
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_55",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.2.1.1 8.300 TL ve Altı"
         }
       ],
-      "latency_ms": 1880.4705000002286,
+      "latency_ms": 1996.1794999981066,
       "hit_at_5": true,
-      "reciprocal_rank": 0.25,
+      "reciprocal_rank": 0.3333333333333333,
       "citation_correct": false,
       "structured_record_correct": false,
       "abstained": null,
@@ -89,7 +89,7 @@
       "case_id": "eft-akbank-middle",
       "query": "Akbank tarifesinde 8.300,01 ile 399.000 TL arası EFT ücreti kaç TL?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "record_id": "akbank_ticari_ucret_masraf_v1_48",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -109,7 +109,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_69",
+          "record_id": "akbank_ticari_ucret_masraf_v1_48",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -117,42 +117,42 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_70",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_71",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
         },
         {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_75",
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_50",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_53",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_57",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.2.2 8.300,01 - 399.000 TL arası"
         }
       ],
-      "latency_ms": 2308.191699994495,
+      "latency_ms": 2679.7081000040635,
       "hit_at_5": true,
-      "reciprocal_rank": 0.5,
+      "reciprocal_rank": 1.0,
       "citation_correct": true,
-      "structured_record_correct": false,
+      "structured_record_correct": true,
       "abstained": null,
       "abstention_correct": null
     },
@@ -160,7 +160,7 @@
       "case_id": "eft-akbank-high",
       "query": "Akbank'ta 399.000 TL üzerindeki EFT transferinin ücreti nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "record_id": "akbank_ticari_ucret_masraf_v1_49",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -180,7 +180,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "record_id": "akbank_ticari_ucret_masraf_v1_49",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -188,42 +188,42 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_73",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_74",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "record_id": "akbank_ticari_ucret_masraf_v1_51",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.2.3 399.000 TL üstü"
         },
         {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_54",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_58",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.2.3 399.000 TL üstü"
         }
       ],
-      "latency_ms": 1868.3285000006435,
+      "latency_ms": 1966.2108999982593,
       "hit_at_5": true,
-      "reciprocal_rank": 0.5,
+      "reciprocal_rank": 1.0,
       "citation_correct": true,
-      "structured_record_correct": false,
+      "structured_record_correct": true,
       "abstained": null,
       "abstention_correct": null
     },
@@ -290,7 +290,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1858.5987000042223,
+      "latency_ms": 2058.39549999655,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -361,7 +361,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 2087.5262999979896,
+      "latency_ms": 2351.0078999970574,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -432,7 +432,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1876.396300001943,
+      "latency_ms": 2171.72379999829,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -503,7 +503,7 @@
           "description": "8.300 TL ve altı"
         }
       ],
-      "latency_ms": 1879.9938000011025,
+      "latency_ms": 2316.7382999963593,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -574,7 +574,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 2240.374499997415,
+      "latency_ms": 2541.0360999958357,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -586,7 +586,7 @@
       "case_id": "havale-akbank-low",
       "query": "Akbank 8.300 TL altı havale işlemi ücreti nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_84",
+        "record_id": "akbank_ticari_ucret_masraf_v1_59",
         "bank": "Akbank",
         "category": "Havale",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -606,7 +606,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -614,38 +614,38 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_66",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
         },
         {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_52",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.3.1 8.300 TL ve Altı"
         },
         {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_47",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
           "description": "4.3.1.1.1 8.300 TL ve Altı"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_55",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.2.1.1 8.300 TL ve Altı"
         }
       ],
-      "latency_ms": 1710.988200000429,
+      "latency_ms": 2265.5773000005865,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -716,7 +716,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 1804.553299996769,
+      "latency_ms": 2169.888099997479,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -728,7 +728,7 @@
       "case_id": "card-akbank-sgk",
       "query": "Akbank kredi kartıyla SGK primi ödemesinde asgari ücret ve komisyon oranı nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_95",
+        "record_id": "akbank_ticari_ucret_masraf_v1_70",
         "bank": "Akbank",
         "category": "Credit Card",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -748,7 +748,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_95",
+          "record_id": "akbank_ticari_ucret_masraf_v1_70",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 19,
@@ -756,7 +756,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "record_id": "akbank_ticari_ucret_masraf_v1_63",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
@@ -764,7 +764,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_87",
+          "record_id": "akbank_ticari_ucret_masraf_v1_62",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -772,22 +772,22 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "record_id": "akbank_ticari_ucret_masraf_v1_27",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 22,
-          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
+          "page": 10,
+          "description": "3.1.4 Aval/Kabul Ücreti"
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_10",
+          "record_id": "akbank_ticari_ucret_masraf_v1_68",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 3,
-          "description": "1.3.3 Gayrinakdi Kredi – Dönem Ücreti"
+          "page": 18,
+          "description": "4.3.4.2 Diğer Banka"
         }
       ],
-      "latency_ms": 1890.3078999937861,
+      "latency_ms": 2048.1519999957527,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -799,7 +799,7 @@
       "case_id": "card-akbank-pos",
       "query": "Akbank peşin kredi kartı üye işyeri komisyon oranı kaç?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_111",
+        "record_id": "akbank_ticari_ucret_masraf_v1_86",
         "bank": "Akbank",
         "category": "Credit Card",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -819,7 +819,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 22,
@@ -827,7 +827,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_112",
+          "record_id": "akbank_ticari_ucret_masraf_v1_87",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 22,
@@ -835,7 +835,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_128",
+          "record_id": "akbank_ticari_ucret_masraf_v1_103",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
@@ -843,7 +843,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "record_id": "akbank_ticari_ucret_masraf_v1_63",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
@@ -851,14 +851,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_129",
+          "record_id": "akbank_ticari_ucret_masraf_v1_104",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
           "description": "5.2.1.4 Üye İşyeri Ücreti (Kapalı Devre Kart Sistemleri)"
         }
       ],
-      "latency_ms": 1584.8416000008,
+      "latency_ms": 1898.4060999937356,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -870,7 +870,7 @@
       "case_id": "card-akbank-blocked",
       "query": "Akbank kredi kartı bloke çözüm ücreti oranı nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_130",
+        "record_id": "akbank_ticari_ucret_masraf_v1_105",
         "bank": "Akbank",
         "category": "Credit Card",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -890,7 +890,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_130",
+          "record_id": "akbank_ticari_ucret_masraf_v1_105",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
@@ -898,7 +898,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_131",
+          "record_id": "akbank_ticari_ucret_masraf_v1_106",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
@@ -906,7 +906,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 22,
@@ -914,7 +914,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_112",
+          "record_id": "akbank_ticari_ucret_masraf_v1_87",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 22,
@@ -922,14 +922,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_138",
+          "record_id": "akbank_ticari_ucret_masraf_v1_113",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 24,
           "description": "6.2.1 Bloke POS Alacağının Vadeli Mal ve Hizmet Alımında Kullanılması"
         }
       ],
-      "latency_ms": 1598.3115000053658,
+      "latency_ms": 1820.0922999967588,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1000,7 +1000,7 @@
           "description": "6.2.2. Taahhüt"
         }
       ],
-      "latency_ms": 1701.4330999954836,
+      "latency_ms": 1900.954400000046,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1071,7 +1071,7 @@
           "description": "Gayrinakdi Kredi - Dönem Ücreti"
         }
       ],
-      "latency_ms": 1623.5126000028686,
+      "latency_ms": 1823.225399995863,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1142,7 +1142,7 @@
           "description": "8.300 TL ve altı"
         }
       ],
-      "latency_ms": 1774.5314999992843,
+      "latency_ms": 1922.630900000513,
       "hit_at_5": false,
       "reciprocal_rank": 0.0,
       "citation_correct": true,
@@ -1154,7 +1154,7 @@
       "case_id": "card-akbank-sgk-paraphrase",
       "query": "Akbank tarifesinde kartla SGK prim ödemesinin alt sınırı ve yüzdesi nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_95",
+        "record_id": "akbank_ticari_ucret_masraf_v1_70",
         "bank": "Akbank",
         "category": "Credit Card",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -1174,7 +1174,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_95",
+          "record_id": "akbank_ticari_ucret_masraf_v1_70",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 19,
@@ -1182,7 +1182,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_4",
+          "record_id": "akbank_ticari_ucret_masraf_v1_3",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 2,
@@ -1190,30 +1190,30 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_112",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 22,
-          "description": "5.2.1.2 Üye İşyeri Ücreti Peşin (Banka Kartı)"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.1 8.300 TL ve Altı"
         },
         {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_111",
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_87",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 22,
-          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
+          "description": "5.2.1.2 Üye İşyeri Ücreti Peşin (Banka Kartı)"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_113",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 24,
+          "description": "6.2.1 Bloke POS Alacağının Vadeli Mal ve Hizmet Alımında Kullanılması"
         }
       ],
-      "latency_ms": 1849.3438000004971,
+      "latency_ms": 2139.058399996429,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1284,7 +1284,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 1983.5476000007475,
+      "latency_ms": 2141.9887999945786,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1355,7 +1355,7 @@
           "description": "1.3.2.1 Taahhüt"
         }
       ],
-      "latency_ms": 1615.7438999944134,
+      "latency_ms": 1862.4139999956242,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": false,
@@ -1403,19 +1403,19 @@
         },
         {
           "rank": 3,
-          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_2",
-          "bank": "Garanti BBVA",
-          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
-          "page": 1,
-          "description": "1.1.1.3 Kredi Kullandırım (Yabancı Para Cinsinden Krediler)"
-        },
-        {
-          "rank": 4,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_125",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
           "page": 5,
           "description": "6.3.1.1.1 Nakdi Kredi Erken Ödeme (Türk Lirası Krediler)"
+        },
+        {
+          "rank": 4,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_2",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 1,
+          "description": "1.1.1.3 Kredi Kullandırım (Yabancı Para Cinsinden Krediler)"
         },
         {
           "rank": 5,
@@ -1426,7 +1426,7 @@
           "description": "1.4.1.2.1 Nakdi Kredi Erken Kapama (Türk Lirası Krediler)"
         }
       ],
-      "latency_ms": 1668.2371999995667,
+      "latency_ms": 1918.170500000997,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1497,7 +1497,7 @@
           "description": "Gayrinakdi Kredi - Dönem Ücreti"
         }
       ],
-      "latency_ms": 1836.6266999946674,
+      "latency_ms": 1959.1497000001254,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1568,7 +1568,7 @@
           "description": "1.1.1.1 Kredi Tahsis"
         }
       ],
-      "latency_ms": 1673.39229999925,
+      "latency_ms": 1904.6584999960032,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -1639,7 +1639,7 @@
           "description": "6.2.3. Taahhüde Uymama"
         }
       ],
-      "latency_ms": 1671.268099998997,
+      "latency_ms": 1717.5644999952056,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1710,7 +1710,7 @@
           "description": "Özel Sistem Uyumlu Ekstreler"
         }
       ],
-      "latency_ms": 1755.8779000028153,
+      "latency_ms": 2045.3536000059103,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": false,
@@ -1781,7 +1781,7 @@
           "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
         }
       ],
-      "latency_ms": 2065.8962999950745,
+      "latency_ms": 1964.8524000003817,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1793,7 +1793,7 @@
       "case_id": "compare-eft-low",
       "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "record_id": "akbank_ticari_ucret_masraf_v1_47",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -1813,7 +1813,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -1821,15 +1821,15 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "record_id": "akbank_ticari_ucret_masraf_v1_55",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
+          "page": 15,
+          "description": "4.3.2.1.1 8.300 TL ve Altı"
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "record_id": "akbank_ticari_ucret_masraf_v1_52",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
@@ -1837,7 +1837,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "record_id": "akbank_ticari_ucret_masraf_v1_47",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -1845,14 +1845,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
         }
       ],
-      "latency_ms": 1872.096099999908,
+      "latency_ms": 2180.986599996686,
       "hit_at_5": true,
       "reciprocal_rank": 0.25,
       "citation_correct": false,
@@ -1923,7 +1923,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1926.1297999983071,
+      "latency_ms": 2191.0610999984783,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -1935,7 +1935,7 @@
       "case_id": "compare-eft-middle",
       "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "record_id": "akbank_ticari_ucret_masraf_v1_48",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -1955,7 +1955,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -1963,7 +1963,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -1971,7 +1971,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -1979,7 +1979,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "record_id": "akbank_ticari_ucret_masraf_v1_63",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
@@ -1987,14 +1987,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "record_id": "akbank_ticari_ucret_masraf_v1_64",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
           "description": "4.3.3.3 Ödeme Kuruluşları Üzerinden"
         }
       ],
-      "latency_ms": 1777.377600003092,
+      "latency_ms": 2184.593699996185,
       "hit_at_5": false,
       "reciprocal_rank": 0.0,
       "citation_correct": false,
@@ -2065,7 +2065,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1818.3143999995082,
+      "latency_ms": 1986.9259999977658,
       "hit_at_5": true,
       "reciprocal_rank": 0.2,
       "citation_correct": false,
@@ -2077,7 +2077,7 @@
       "case_id": "compare-eft-high",
       "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "record_id": "akbank_ticari_ucret_masraf_v1_49",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -2097,7 +2097,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -2105,7 +2105,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "record_id": "akbank_ticari_ucret_masraf_v1_49",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -2113,32 +2113,32 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_73",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_74",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "record_id": "akbank_ticari_ucret_masraf_v1_51",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.2.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_54",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_48",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
         }
       ],
-      "latency_ms": 1971.2968000021647,
+      "latency_ms": 2136.059699994803,
       "hit_at_5": true,
-      "reciprocal_rank": 0.3333333333333333,
+      "reciprocal_rank": 0.5,
       "citation_correct": false,
       "structured_record_correct": false,
       "abstained": null,
@@ -2207,7 +2207,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1934.2506999964826,
+      "latency_ms": 2094.7906999936095,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -2219,7 +2219,7 @@
       "case_id": "compare-havale-low",
       "query": "Akbank ve Garanti BBVA düşük tutarlı havale ücretleri ne kadar?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_84",
+        "record_id": "akbank_ticari_ucret_masraf_v1_59",
         "bank": "Akbank",
         "category": "Havale",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -2239,7 +2239,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -2247,7 +2247,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -2255,7 +2255,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -2263,7 +2263,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "record_id": "akbank_ticari_ucret_masraf_v1_64",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
@@ -2271,14 +2271,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_133",
+          "record_id": "akbank_ticari_ucret_masraf_v1_108",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
           "description": "5.2.3.2. Havale ile mal ve hizmet bedelinin tahsil edildiği işlemler"
         }
       ],
-      "latency_ms": 1784.8649000006844,
+      "latency_ms": 1894.080899997789,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -2349,7 +2349,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 2066.17499999993,
+      "latency_ms": 1824.9780999976792,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -2361,7 +2361,7 @@
       "case_id": "compare-havale-middle",
       "query": "8.300,01-399.000 TL havale diliminde Akbank ile Garanti BBVA'yı karşılaştır.",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_85",
+        "record_id": "akbank_ticari_ucret_masraf_v1_60",
         "bank": "Akbank",
         "category": "Havale",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -2381,7 +2381,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -2389,38 +2389,38 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_69",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.3 399.000 TL üstü"
         },
         {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_70",
+          "rank": 3,
+          "record_id": "akbank_ticari_ucret_masraf_v1_48",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
           "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
         },
         {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_78",
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_53",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.3.2 8.300,01 - 399.000 TL arası"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_57",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.2.2 8.300,01 - 399.000 TL arası"
         }
       ],
-      "latency_ms": 2338.694799997029,
+      "latency_ms": 2581.9649000040954,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -2491,7 +2491,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 2243.6226999998325,
+      "latency_ms": 2564.4221999973524,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -2503,7 +2503,7 @@
       "case_id": "compare-havale-high",
       "query": "Akbank ve Garanti BBVA'da 399.000 TL üstü havale ücreti nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_86",
+        "record_id": "akbank_ticari_ucret_masraf_v1_61",
         "bank": "Akbank",
         "category": "Havale",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -2523,7 +2523,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -2531,7 +2531,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "record_id": "akbank_ticari_ucret_masraf_v1_49",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -2539,30 +2539,30 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_73",
+          "record_id": "akbank_ticari_ucret_masraf_v1_51",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
+          "page": 15,
+          "description": "4.3.1.2.3 399.000 TL üstü"
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_74",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_83",
+          "record_id": "akbank_ticari_ucret_masraf_v1_58",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.2.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
         }
       ],
-      "latency_ms": 1999.6148999998695,
+      "latency_ms": 2214.665100000275,
       "hit_at_5": true,
       "reciprocal_rank": 1.0,
       "citation_correct": true,
@@ -2633,7 +2633,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1923.0928999968455,
+      "latency_ms": 2132.136600004742,
       "hit_at_5": true,
       "reciprocal_rank": 0.3333333333333333,
       "citation_correct": true,
@@ -2665,14 +2665,6 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_26",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 6,
-          "description": "2.1.1.1 Kredi Tahsis Ücreti"
-        },
-        {
-          "rank": 2,
           "record_id": "akbank_ticari_ucret_masraf_v1_0",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -2680,8 +2672,16 @@
           "description": "1.1.1.1 Kredi Tahsis Ücreti"
         },
         {
+          "rank": 2,
+          "record_id": "akbank_ticari_ucret_masraf_v1_19",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 6,
+          "description": "2.1.1.1 Kredi Tahsis Ücreti"
+        },
+        {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_59",
+          "record_id": "akbank_ticari_ucret_masraf_v1_43",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 12,
@@ -2689,7 +2689,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_31",
+          "record_id": "akbank_ticari_ucret_masraf_v1_24",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 7,
@@ -2697,18 +2697,18 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_27",
+          "record_id": "akbank_ticari_ucret_masraf_v1_86",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 6,
-          "description": "2.1.1.2 Kredi Kullandırım Ücreti"
+          "page": 22,
+          "description": "5.2.1.1 Üye İşyeri Ücreti Peşin (Kredi Kartı)"
         }
       ],
-      "latency_ms": 1612.3951000045054,
+      "latency_ms": 2029.8928999982309,
       "hit_at_5": true,
-      "reciprocal_rank": 0.5,
-      "citation_correct": false,
-      "structured_record_correct": false,
+      "reciprocal_rank": 1.0,
+      "citation_correct": true,
+      "structured_record_correct": true,
       "abstained": null,
       "abstention_correct": null
     },
@@ -2760,22 +2760,22 @@
         },
         {
           "rank": 4,
-          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
-          "bank": "Garanti BBVA",
-          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
-          "page": 4,
-          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
-        },
-        {
-          "rank": 5,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
           "page": 1,
           "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
         }
       ],
-      "latency_ms": 1728.4913000039523,
+      "latency_ms": 1889.8524000032921,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": false,
@@ -2790,7 +2790,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "record_id": "akbank_ticari_ucret_masraf_v1_64",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
@@ -2798,7 +2798,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_93",
+          "record_id": "akbank_ticari_ucret_masraf_v1_68",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 18,
@@ -2806,7 +2806,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_90",
+          "record_id": "akbank_ticari_ucret_masraf_v1_65",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 18,
@@ -2822,14 +2822,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_28",
+          "record_id": "akbank_ticari_ucret_masraf_v1_21",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 7,
           "description": "2.2.2.1 Taahhüt"
         }
       ],
-      "latency_ms": 1482.3045000011916,
+      "latency_ms": 1701.7542999965372,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -2876,14 +2876,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_93",
+          "record_id": "akbank_ticari_ucret_masraf_v1_68",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 18,
           "description": "4.3.4.2 Diğer Banka"
         }
       ],
-      "latency_ms": 1524.3919999993523,
+      "latency_ms": 1710.2524000001722,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -2898,7 +2898,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_69",
+          "record_id": "akbank_ticari_ucret_masraf_v1_48",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -2906,23 +2906,23 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_70",
+          "record_id": "akbank_ticari_ucret_masraf_v1_50",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+          "page": 15,
+          "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_71",
+          "record_id": "akbank_ticari_ucret_masraf_v1_53",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+          "page": 15,
+          "description": "4.3.1.3.2 8.300,01 - 399.000 TL arası"
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "record_id": "akbank_ticari_ucret_masraf_v1_47",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -2930,14 +2930,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_75",
+          "record_id": "akbank_ticari_ucret_masraf_v1_52",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
-          "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
+          "description": "4.3.1.3.1 8.300 TL ve Altı"
         }
       ],
-      "latency_ms": 1649.4826999987708,
+      "latency_ms": 1862.6551000052132,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -2968,7 +2968,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_28",
+          "record_id": "akbank_ticari_ucret_masraf_v1_21",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 7,
@@ -2976,7 +2976,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_59",
+          "record_id": "akbank_ticari_ucret_masraf_v1_43",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 12,
@@ -2984,14 +2984,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_137",
+          "record_id": "akbank_ticari_ucret_masraf_v1_112",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 24,
           "description": "6.1.2 Garantili Ödeme Sistemi (Dijital Ödeme Garantisi Sistemi)"
         }
       ],
-      "latency_ms": 1601.0327999974834,
+      "latency_ms": 1748.0049000005238,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -3006,7 +3006,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_63",
+          "record_id": "akbank_ticari_ucret_masraf_v1_46",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 13,
@@ -3014,14 +3014,6 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_64",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 13,
-          "description": "4.2.1.2.1 Günlük Limit Üzeri Para Çekme"
-        },
-        {
-          "rank": 3,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_41",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
@@ -3029,7 +3021,7 @@
           "description": "Günlük Limit Üzeri Para Çekme"
         },
         {
-          "rank": 4,
+          "rank": 3,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_43",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
@@ -3037,15 +3029,23 @@
           "description": "Para Çekme/Yatırma/Borç ödeme"
         },
         {
-          "rank": 5,
+          "rank": 4,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_84",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
           "page": 3,
           "description": "3.7.1.2 Çek Düzenleme"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "Kredi Kartına Gelen Uluslararası Para Transferi"
         }
       ],
-      "latency_ms": 1601.454499999818,
+      "latency_ms": 1842.6732000007178,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -3076,7 +3076,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_31",
+          "record_id": "akbank_ticari_ucret_masraf_v1_24",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 7,
@@ -3099,7 +3099,7 @@
           "description": "1.1.2 İtibar/Niyet/Refarans Mektubu Düzenleme Ücreti"
         }
       ],
-      "latency_ms": 1613.4697000015876,
+      "latency_ms": 1819.7514000057708,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -3122,7 +3122,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_93",
+          "record_id": "akbank_ticari_ucret_masraf_v1_68",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 18,
@@ -3130,7 +3130,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_130",
+          "record_id": "akbank_ticari_ucret_masraf_v1_105",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
@@ -3146,14 +3146,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_131",
+          "record_id": "akbank_ticari_ucret_masraf_v1_106",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 23,
           "description": "5.2.2.2 Bloke Çözüm Ücreti (Banka Kartı)"
         }
       ],
-      "latency_ms": 1519.9517000000924,
+      "latency_ms": 1663.69819999818,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -3176,7 +3176,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_63",
+          "record_id": "akbank_ticari_ucret_masraf_v1_46",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 13,
@@ -3184,14 +3184,6 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_64",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 13,
-          "description": "4.2.1.2.1 Günlük Limit Üzeri Para Çekme"
-        },
-        {
-          "rank": 4,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_86",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
@@ -3199,15 +3191,23 @@
           "description": "Çek İade Ücreti"
         },
         {
-          "rank": 5,
+          "rank": 4,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_115",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
           "page": 4,
           "description": "Nakit Avans Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 16,
+          "description": "4.3.2.3.1 8.300 TL ve Altı"
         }
       ],
-      "latency_ms": 1578.303700000106,
+      "latency_ms": 1766.3665000000037,
       "hit_at_5": null,
       "reciprocal_rank": null,
       "citation_correct": null,
@@ -3221,7 +3221,7 @@
       "case_id": "eft-akbank-low",
       "query": "Akbank 8.300 TL ve altı EFT işlem ücreti nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "record_id": "akbank_ticari_ucret_masraf_v1_47",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -3241,7 +3241,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -3249,94 +3249,23 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_66",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "record_id": "akbank_ticari_ucret_masraf_v1_52",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.3.1 8.300 TL ve Altı"
         },
         {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_67",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
-        },
-        {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_68",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
-        }
-      ],
-      "latency_ms": 1880.4705000002286,
-      "hit_at_5": true,
-      "reciprocal_rank": 0.25,
-      "citation_correct": false,
-      "structured_record_correct": false,
-      "abstained": null,
-      "abstention_correct": null
-    },
-    {
-      "case_id": "eft-akbank-middle",
-      "query": "Akbank tarifesinde 8.300,01 ile 399.000 TL arası EFT ücreti kaç TL?",
-      "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_70",
-        "bank": "Akbank",
-        "category": "EFT",
-        "document_id": "akbank_ticari_ucret_masraf_v1",
-        "page": 14,
-        "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası",
-        "channel": null,
-        "transaction_type": null,
-        "fee": "15.96",
-        "currency": "TRY",
-        "minimum_fee": null,
-        "maximum_fee": null,
-        "percentage_fee": null,
-        "minimum_percentage_fee": null,
-        "maximum_percentage_fee": null,
-        "conditions": null
-      },
-      "retrieved": [
-        {
-          "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_69",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
-        },
-        {
-          "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_70",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
-        },
-        {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_71",
+          "record_id": "akbank_ticari_ucret_masraf_v1_47",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
-          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
+          "description": "4.3.1.1.1 8.300 TL ve Altı"
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -3344,88 +3273,17 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_75",
+          "record_id": "akbank_ticari_ucret_masraf_v1_55",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
-          "description": "4.3.1.2.2 8.300,01 - 399.000 TL arası"
+          "description": "4.3.2.1.1 8.300 TL ve Altı"
         }
       ],
-      "latency_ms": 2308.191699994495,
+      "latency_ms": 1996.1794999981066,
       "hit_at_5": true,
-      "reciprocal_rank": 0.5,
-      "citation_correct": true,
-      "structured_record_correct": false,
-      "abstained": null,
-      "abstention_correct": null
-    },
-    {
-      "case_id": "eft-akbank-high",
-      "query": "Akbank'ta 399.000 TL üzerindeki EFT transferinin ücreti nedir?",
-      "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_73",
-        "bank": "Akbank",
-        "category": "EFT",
-        "document_id": "akbank_ticari_ucret_masraf_v1",
-        "page": 14,
-        "description": "4.3.1.1.3 399.000 TL üstü",
-        "channel": null,
-        "transaction_type": null,
-        "fee": "199.41",
-        "currency": "TRY",
-        "minimum_fee": null,
-        "maximum_fee": null,
-        "percentage_fee": null,
-        "minimum_percentage_fee": null,
-        "maximum_percentage_fee": null,
-        "conditions": null
-      },
-      "retrieved": [
-        {
-          "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_72",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_73",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_74",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_76",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 15,
-          "description": "4.3.1.2.3 399.000 TL üstü"
-        },
-        {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 16,
-          "description": "4.3.2.3.3 399.000 TL üstü"
-        }
-      ],
-      "latency_ms": 1868.3285000006435,
-      "hit_at_5": true,
-      "reciprocal_rank": 0.5,
-      "citation_correct": true,
+      "reciprocal_rank": 0.3333333333333333,
+      "citation_correct": false,
       "structured_record_correct": false,
       "abstained": null,
       "abstention_correct": null
@@ -3493,7 +3351,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 1804.553299996769,
+      "latency_ms": 2169.888099997479,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -3564,7 +3422,7 @@
           "description": "8.300 TL ve altı"
         }
       ],
-      "latency_ms": 1774.5314999992843,
+      "latency_ms": 1922.630900000513,
       "hit_at_5": false,
       "reciprocal_rank": 0.0,
       "citation_correct": true,
@@ -3635,7 +3493,7 @@
           "description": "1.3.2.1 Taahhüt"
         }
       ],
-      "latency_ms": 1615.7438999944134,
+      "latency_ms": 1862.4139999956242,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": false,
@@ -3706,7 +3564,7 @@
           "description": "1.1.1.1 Kredi Tahsis"
         }
       ],
-      "latency_ms": 1673.39229999925,
+      "latency_ms": 1904.6584999960032,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -3777,7 +3635,7 @@
           "description": "Özel Sistem Uyumlu Ekstreler"
         }
       ],
-      "latency_ms": 1755.8779000028153,
+      "latency_ms": 2045.3536000059103,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": false,
@@ -3789,7 +3647,7 @@
       "case_id": "compare-eft-low",
       "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_67",
+        "record_id": "akbank_ticari_ucret_masraf_v1_47",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -3809,7 +3667,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -3817,15 +3675,15 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_66",
+          "record_id": "akbank_ticari_ucret_masraf_v1_55",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.1 8.300 TL ve Altı"
+          "page": 15,
+          "description": "4.3.2.1.1 8.300 TL ve Altı"
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_77",
+          "record_id": "akbank_ticari_ucret_masraf_v1_52",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
@@ -3833,7 +3691,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_67",
+          "record_id": "akbank_ticari_ucret_masraf_v1_47",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -3841,14 +3699,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
           "description": "4.3.2.3.2 8.300,01 - 399.0000 TL arası"
         }
       ],
-      "latency_ms": 1872.096099999908,
+      "latency_ms": 2180.986599996686,
       "hit_at_5": true,
       "reciprocal_rank": 0.25,
       "citation_correct": false,
@@ -3860,7 +3718,7 @@
       "case_id": "compare-eft-middle",
       "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_70",
+        "record_id": "akbank_ticari_ucret_masraf_v1_48",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -3880,7 +3738,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_84",
+          "record_id": "akbank_ticari_ucret_masraf_v1_59",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -3888,7 +3746,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_85",
+          "record_id": "akbank_ticari_ucret_masraf_v1_60",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -3896,7 +3754,7 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -3904,7 +3762,7 @@
         },
         {
           "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_88",
+          "record_id": "akbank_ticari_ucret_masraf_v1_63",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
@@ -3912,14 +3770,14 @@
         },
         {
           "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_89",
+          "record_id": "akbank_ticari_ucret_masraf_v1_64",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 17,
           "description": "4.3.3.3 Ödeme Kuruluşları Üzerinden"
         }
       ],
-      "latency_ms": 1777.377600003092,
+      "latency_ms": 2184.593699996185,
       "hit_at_5": false,
       "reciprocal_rank": 0.0,
       "citation_correct": false,
@@ -3990,7 +3848,7 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1818.3143999995082,
+      "latency_ms": 1986.9259999977658,
       "hit_at_5": true,
       "reciprocal_rank": 0.2,
       "citation_correct": false,
@@ -4002,7 +3860,7 @@
       "case_id": "compare-eft-high",
       "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.",
       "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_73",
+        "record_id": "akbank_ticari_ucret_masraf_v1_49",
         "bank": "Akbank",
         "category": "EFT",
         "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -4022,7 +3880,7 @@
       "retrieved": [
         {
           "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_86",
+          "record_id": "akbank_ticari_ucret_masraf_v1_61",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 16,
@@ -4030,7 +3888,7 @@
         },
         {
           "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_72",
+          "record_id": "akbank_ticari_ucret_masraf_v1_49",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 14,
@@ -4038,32 +3896,32 @@
         },
         {
           "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_73",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_74",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 14,
-          "description": "4.3.1.1.3 399.000 TL üstü"
-        },
-        {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_76",
+          "record_id": "akbank_ticari_ucret_masraf_v1_51",
           "bank": "Akbank",
           "document_id": "akbank_ticari_ucret_masraf_v1",
           "page": 15,
           "description": "4.3.1.2.3 399.000 TL üstü"
+        },
+        {
+          "rank": 4,
+          "record_id": "akbank_ticari_ucret_masraf_v1_54",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 15,
+          "description": "4.3.1.3.3 399.000 TL üstü"
+        },
+        {
+          "rank": 5,
+          "record_id": "akbank_ticari_ucret_masraf_v1_48",
+          "bank": "Akbank",
+          "document_id": "akbank_ticari_ucret_masraf_v1",
+          "page": 14,
+          "description": "4.3.1.1.2 8.300,01 - 399.000 TL arası"
         }
       ],
-      "latency_ms": 1971.2968000021647,
+      "latency_ms": 2136.059699994803,
       "hit_at_5": true,
-      "reciprocal_rank": 0.3333333333333333,
+      "reciprocal_rank": 0.5,
       "citation_correct": false,
       "structured_record_correct": false,
       "abstained": null,
@@ -4132,7 +3990,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 2066.17499999993,
+      "latency_ms": 1824.9780999976792,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -4203,7 +4061,7 @@
           "description": "399.000,01 TL ve üstü"
         }
       ],
-      "latency_ms": 2243.6226999998325,
+      "latency_ms": 2564.4221999973524,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": true,
@@ -4274,81 +4132,10 @@
           "description": "8.300,01-399.000 TL arası"
         }
       ],
-      "latency_ms": 1923.0928999968455,
+      "latency_ms": 2132.136600004742,
       "hit_at_5": true,
       "reciprocal_rank": 0.3333333333333333,
       "citation_correct": true,
-      "structured_record_correct": false,
-      "abstained": null,
-      "abstention_correct": null
-    },
-    {
-      "case_id": "compare-loan-allocation",
-      "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.",
-      "expected_record": {
-        "record_id": "akbank_ticari_ucret_masraf_v1_0",
-        "bank": "Akbank",
-        "category": "Other Banking Fees",
-        "document_id": "akbank_ticari_ucret_masraf_v1",
-        "page": 1,
-        "description": "1.1.1.1 Kredi Tahsis Ücreti",
-        "channel": null,
-        "transaction_type": null,
-        "fee": null,
-        "currency": null,
-        "minimum_fee": null,
-        "maximum_fee": null,
-        "percentage_fee": "0.20",
-        "minimum_percentage_fee": null,
-        "maximum_percentage_fee": null,
-        "conditions": null
-      },
-      "retrieved": [
-        {
-          "rank": 1,
-          "record_id": "akbank_ticari_ucret_masraf_v1_26",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 6,
-          "description": "2.1.1.1 Kredi Tahsis Ücreti"
-        },
-        {
-          "rank": 2,
-          "record_id": "akbank_ticari_ucret_masraf_v1_0",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 1,
-          "description": "1.1.1.1 Kredi Tahsis Ücreti"
-        },
-        {
-          "rank": 3,
-          "record_id": "akbank_ticari_ucret_masraf_v1_59",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 12,
-          "description": "3.4.1 İhracat Faktoring Garanti Ücreti"
-        },
-        {
-          "rank": 4,
-          "record_id": "akbank_ticari_ucret_masraf_v1_31",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 7,
-          "description": "2.2.4. Gayrinakdi Kredi - Garantörlük Ücreti"
-        },
-        {
-          "rank": 5,
-          "record_id": "akbank_ticari_ucret_masraf_v1_27",
-          "bank": "Akbank",
-          "document_id": "akbank_ticari_ucret_masraf_v1",
-          "page": 6,
-          "description": "2.1.1.2 Kredi Kullandırım Ücreti"
-        }
-      ],
-      "latency_ms": 1612.3951000045054,
-      "hit_at_5": true,
-      "reciprocal_rank": 0.5,
-      "citation_correct": false,
       "structured_record_correct": false,
       "abstained": null,
       "abstention_correct": null
@@ -4401,22 +4188,22 @@
         },
         {
           "rank": 4,
-          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
-          "bank": "Garanti BBVA",
-          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
-          "page": 4,
-          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
-        },
-        {
-          "rank": 5,
           "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_7",
           "bank": "Garanti BBVA",
           "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
           "page": 1,
           "description": "Gayrinakdi Kredi - Dönem Ücreti"
+        },
+        {
+          "rank": 5,
+          "record_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114",
+          "bank": "Garanti BBVA",
+          "document_id": "garanti_bbva_ticari_urun_hizmet_ucretleri_v1",
+          "page": 4,
+          "description": "4.3.1.1 Ticari Kart Üyelik (Asıl Kart)"
         }
       ],
-      "latency_ms": 1728.4913000039523,
+      "latency_ms": 1889.8524000032921,
       "hit_at_5": true,
       "reciprocal_rank": 0.5,
       "citation_correct": false,

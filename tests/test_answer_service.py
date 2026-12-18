@@ -187,7 +187,7 @@ def test_answer_never_mixes_banks_or_document_versions():
     assert len(answer.sources) == 1
 
 
-def test_currency_ambiguity_is_unsupported_unless_currency_is_requested():
+def test_currency_ambiguity_requests_clarification_unless_currency_is_requested():
     try_record = make_record(fee=Decimal("10.00"), currency="TRY")
     usd_record = make_record(fee=Decimal("3.00"), currency="USD", page=5)
     retriever = StaticRetriever([as_result(try_record), as_result(usd_record)])
@@ -196,10 +196,177 @@ def test_currency_ambiguity_is_unsupported_unless_currency_is_requested():
     ambiguous_answer = service.answer("Akbank mobile EFT fee")
     usd_answer = service.answer("Akbank mobile EFT fee in USD")
 
-    assert ambiguous_answer.status == "not_found"
+    assert ambiguous_answer.status == "needs_clarification"
     assert usd_answer.status == "answered"
     assert usd_answer.currency == "USD"
     assert usd_answer.fee == Decimal("3.00")
+
+
+def test_swift_fee_is_answered_when_currency_is_specified():
+    record = make_record(
+        bank="Garanti BBVA",
+        description="2.1.5 Swift Masrafı",
+        fee=None,
+        currency="USD",
+        category="Other Banking Fees",
+        channel=None,
+        maximum_fee=Decimal("200"),
+    )
+    retriever = StaticRetriever([as_result(record)])
+    service = DeterministicAnswerService(retriever)
+
+    answer = service.answer("Garanti BBVA SWIFT masrafı USD")
+
+    assert answer.status == "answered"
+    assert answer.maximum_fee == Decimal("200")
+    assert answer.currency == "USD"
+    assert retriever.last_filters["category"] == "Other Banking Fees"
+
+
+def test_swift_fee_without_currency_requests_clarification():
+    usd_record = make_record(
+        bank="Garanti BBVA",
+        description="2.1.5 Swift Masrafı",
+        fee=None,
+        currency="USD",
+        category="Other Banking Fees",
+        channel=None,
+        maximum_fee=Decimal("200"),
+    )
+    try_record = make_record(
+        bank="Garanti BBVA",
+        description="2.3.5 Swift Masrafı",
+        fee=None,
+        currency="TRY",
+        category="Other Banking Fees",
+        channel=None,
+        maximum_fee=Decimal("190.48"),
+        page=5,
+    )
+    service = DeterministicAnswerService(
+        StaticRetriever([as_result(usd_record), as_result(try_record)])
+    )
+
+    answer = service.answer("Garanti BBVA SWIFT masrafı ne kadar?")
+
+    assert answer.status == "needs_clarification"
+    assert "para birimini belirtin" in answer.answer
+
+
+def test_amount_tiered_fee_requests_amount_instead_of_selecting_arbitrary_tier():
+    records = [
+        make_record(
+            description="4.3.1.1.1 8.300 TL ve Altı",
+            fee=Decimal("7.97"),
+            channel=None,
+        ),
+        make_record(
+            description="4.3.1.1.2 8.300,01 - 399.000 TL arası",
+            fee=Decimal("15.96"),
+            channel=None,
+            page=5,
+        ),
+        make_record(
+            description="4.3.1.1.3 399.000 TL üstü",
+            fee=Decimal("199.41"),
+            channel=None,
+            page=6,
+        ),
+    ]
+    service = DeterministicAnswerService(
+        StaticRetriever([as_result(record) for record in records])
+    )
+
+    answer = service.answer("Akbank EFT ücreti ne kadar?")
+
+    assert answer.status == "needs_clarification"
+    assert "transfer tutarını belirtin" in answer.answer
+
+
+@pytest.mark.parametrize(
+    ("query", "expected_fee"),
+    [
+        ("Akbank 8.000 TL EFT ücreti", Decimal("7.97")),
+        ("Akbank 100.000 TL EFT ücreti", Decimal("15.96")),
+        ("Akbank 500.000 TL EFT ücreti", Decimal("199.41")),
+    ],
+)
+def test_explicit_transfer_amount_selects_its_matching_fee_tier(query, expected_fee):
+    records = [
+        make_record(
+            description="4.3.1.1.1 8.300 TL ve Altı",
+            fee=Decimal("7.97"),
+            channel=None,
+        ),
+        make_record(
+            description="4.3.1.1.2 8.300,01 - 399.000 TL arası",
+            fee=Decimal("15.96"),
+            channel=None,
+            page=5,
+        ),
+        make_record(
+            description="4.3.1.1.3 399.000 TL üstü",
+            fee=Decimal("199.41"),
+            channel=None,
+            page=6,
+        ),
+    ]
+    service = DeterministicAnswerService(
+        StaticRetriever([as_result(record) for record in records])
+    )
+
+    answer = service.answer(query)
+
+    assert answer.status == "answered"
+    assert answer.fee == expected_fee
+
+
+def test_tier_selection_preserves_amounts_without_section_numbers():
+    records = [
+        make_record(
+            bank="Garanti BBVA",
+            description=description,
+            fee=None,
+            minimum_fee=fee,
+            maximum_fee=fee,
+        )
+        for description, fee in (
+            ("8.300 TL ve altı", Decimal("7.97")),
+            ("8.300,01-399.000 TL arası", Decimal("15.96")),
+            ("399.000,01 TL ve üstü", Decimal("199.41")),
+        )
+    ]
+    service = DeterministicAnswerService(
+        StaticRetriever([as_result(record) for record in records])
+    )
+
+    answer = service.answer("Garanti BBVA mobil EFT 8.000 TL")
+
+    assert answer.status == "answered"
+    assert answer.minimum_fee == Decimal("7.97")
+
+
+def test_amount_tiered_fee_requests_channel_when_amount_matches_multiple_channels():
+    records = [
+        make_record(
+            description="4.3.1.1.1 8.300 TL ve Altı",
+            fee=Decimal("7.97"),
+            channel="Mobile",
+        ),
+        make_record(
+            description="4.3.1.2.1 8.300 TL ve Altı",
+            fee=Decimal("15.96"),
+            channel="ATM",
+        ),
+    ]
+    service = DeterministicAnswerService(
+        StaticRetriever([as_result(record) for record in records])
+    )
+
+    answer = service.answer("Akbank 8.000 TL EFT ücreti ne kadar?")
+
+    assert answer.status == "needs_clarification"
+    assert "kanalı belirtin" in answer.answer
 
 
 def test_fee_bounds_and_conditions_are_returned_without_collapsing_to_one_fee():

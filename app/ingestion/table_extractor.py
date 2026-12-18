@@ -118,9 +118,76 @@ def _section_category(text: str) -> Optional[str]:
     return None
 
 
+def _section_channels(text: str) -> Optional[Tuple[str, ...]]:
+    lowered = text.casefold().replace("i\u0307", "i")
+    has_mobile = bool(re.search(r"mobil|mobile|cep", lowered))
+    has_internet = bool(re.search(r"internet|web", lowered))
+    if has_mobile and has_internet:
+        return ("Mobile", "Internet")
+    if has_mobile:
+        return ("Mobile",)
+    if has_internet:
+        return ("Internet",)
+    if re.search(r"(?<!\w)atm(?!\w)|paramatik", lowered):
+        return ("ATM",)
+    if re.search(r"şube|sube|gişe|gise|branch", lowered):
+        return ("Branch",)
+    return None
+
+
 def _section_code(text: str) -> Optional[str]:
-    match = re.match(r"\s*(\d+(?:\.\d+)+)", text)
+    match = re.match(r"\s*(\d+(?:\.\d{1,2})+)(?![\d.,])", text)
     return match.group(1) if match else None
+
+
+def _recover_cookie_overlay_fee_row(
+    raw_text: str,
+    page_text: str,
+) -> Optional[Tuple[str, Decimal, str, Optional[str]]]:
+    money_pattern = re.compile(
+        r"(?<![\w.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?)"
+        r"\s*(?:TL|TRY|USD|EUR)\b",
+        re.IGNORECASE,
+    )
+    for line in page_text.splitlines():
+        cleaned_line = _clean_cell(line)
+        row_code = _section_code(cleaned_line)
+        if row_code is None or row_code not in raw_text:
+            continue
+
+        money_tokens = []
+        for match in money_pattern.finditer(cleaned_line):
+            amounts = parse_monetary_amounts(match.group())
+            if amounts:
+                money_tokens.append((amounts[0], match.start()))
+        if len(money_tokens) != 3:
+            continue
+
+        repeated_amounts = {
+            amount
+            for amount, _ in money_tokens
+            if sum(candidate == amount for candidate, _ in money_tokens) == 2
+        }
+        if len(repeated_amounts) != 1:
+            continue
+        fee_amount = next(iter(repeated_amounts))
+        fee_positions = [
+            position
+            for amount, position in money_tokens
+            if amount == fee_amount
+        ]
+        description = cleaned_line[: fee_positions[0]].strip()
+        if (
+            _section_code(description) != row_code
+            or not re.search(
+                r"\b(?:alt[ıi]|arası|arasında|üst[üu]|üzeri)\b",
+                description,
+                re.IGNORECASE,
+            )
+        ):
+            continue
+        return description, fee_amount[0], fee_amount[1], _source_date(cleaned_line)
+    return None
 
 
 def extract_tables_as_records(
@@ -135,8 +202,19 @@ def extract_tables_as_records(
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
     page_tables: List[Tuple[int, List[List[Optional[str]]]]] = []
+    page_texts: Dict[int, str] = {}
     with pdfplumber.open(pdf_path) as pdf:
         for page_idx, page in enumerate(pdf.pages, start=1):
+            try:
+                page_texts[page_idx] = page.extract_text() or ""
+            except Exception as exc:
+                logger.warning(
+                    "Text extraction failed on page %d of '%s': %s",
+                    page_idx,
+                    pdf_path.name,
+                    exc,
+                )
+                page_texts[page_idx] = ""
             try:
                 tables = page.extract_tables() or []
             except Exception as exc:
@@ -146,16 +224,26 @@ def extract_tables_as_records(
 
     active_columns_by_width: Dict[int, Dict[str, int]] = {}
     records: List[FinancialRecord] = []
+    channel_replicas: List[FinancialRecord] = []
+    section_category: Optional[str] = None
+    section_category_code: Optional[str] = None
+    section_channels: Optional[Tuple[str, ...]] = None
+    section_channel_code: Optional[str] = None
+    previous_table_width: Optional[int] = None
     for page_idx, table in page_tables:
         if not table:
             continue
         width = len(table[0])
+        if previous_table_width is not None and width != previous_table_width:
+            section_category = None
+            section_category_code = None
+            section_channels = None
+            section_channel_code = None
+        previous_table_width = width
         table_columns = _column_map(table)
         if table_columns:
             active_columns_by_width[width] = table_columns
         columns = active_columns_by_width.get(width, {})
-        section_category: Optional[str] = None
-        section_category_code: Optional[str] = None
         for row in table:
             cleaned = [_clean_cell(cell) for cell in row]
             if not any(cleaned):
@@ -173,12 +261,58 @@ def extract_tables_as_records(
 
             raw_text = " | ".join(cell for cell in cleaned if cell)
             if re.search(r"çerez|tümünü kabul et", raw_text, re.IGNORECASE):
+                recovered = _recover_cookie_overlay_fee_row(
+                    raw_text,
+                    page_texts.get(page_idx, ""),
+                )
+                if recovered is None:
+                    continue
+                description, fee, currency, source_updated_date = recovered
+                if not any(
+                    record.page == page_idx
+                    and record.description == description
+                    and record.channel == (section_channels[0] if section_channels else None)
+                    for record in records
+                ):
+                    record = FinancialRecord(
+                        bank=bank,
+                        category=section_category,
+                        channel=section_channels[0] if section_channels else None,
+                        description=description,
+                        currency=currency,
+                        minimum_fee=fee,
+                        maximum_fee=fee,
+                        document_id=document_id,
+                        filename=pdf_path.name,
+                        page=page_idx,
+                        publication_date=publication_date,
+                        effective_date=effective_date,
+                        source_updated_date=source_updated_date,
+                        record_type="table_row",
+                        raw_text=raw_text,
+                    )
+                    records.append(record)
+                    if section_channels:
+                        channel_replicas.extend(
+                            record.model_copy(update={"channel": channel})
+                            for channel in section_channels[1:]
+                        )
+                    logger.info(
+                        "Recovered tariff fee row obscured by a cookie overlay: "
+                        "document=%s page=%d description=%s",
+                        document_id,
+                        page_idx,
+                        description,
+                    )
                 continue
 
             description = _row_description(cleaned, columns)
             if not description:
                 continue
-            row_code = _section_code(description)
+            row_code = next(
+                (code for cell in cleaned if (code := _section_code(cell))),
+                None,
+            )
             if (
                 section_category_code
                 and row_code
@@ -187,6 +321,14 @@ def extract_tables_as_records(
             ):
                 section_category = None
                 section_category_code = None
+            if (
+                section_channel_code
+                and row_code
+                and row_code != section_channel_code
+                and not row_code.startswith(f"{section_channel_code}.")
+            ):
+                section_channels = None
+                section_channel_code = None
 
             minimum_amounts = parse_monetary_amounts(_cell(cleaned, columns, "minimum_fee"))
             maximum_amounts = parse_monetary_amounts(_cell(cleaned, columns, "maximum_fee"))
@@ -246,10 +388,14 @@ def extract_tables_as_records(
                 re.search(r"\b(ücretsiz|ücret alınmaz|ücret alınmayacaktır)\b", raw_text, re.IGNORECASE)
             )
             if not has_price and not explicitly_free:
-                category = _section_category(raw_text)
+                category = _section_category(description)
                 if category:
                     section_category = category
                     section_category_code = row_code
+                channels = _section_channels(description)
+                if channels and row_code:
+                    section_channels = channels
+                    section_channel_code = row_code
                 continue
 
             conditions = _cell(cleaned, columns, "conditions") or None
@@ -257,27 +403,32 @@ def extract_tables_as_records(
                 _cell(cleaned, columns, "source_updated_date")
             ) or _source_date(raw_text)
             for minimum_fee, maximum_fee, currency in amount_rows:
-                records.append(
-                    FinancialRecord(
-                        bank=bank,
-                        category=section_category,
-                        description=description,
-                        fee=None if has_bounds else minimum_fee,
-                        currency=currency,
-                        minimum_fee=minimum_fee if has_bounds else None,
-                        maximum_fee=maximum_fee if has_bounds else None,
-                        percentage_fee=percentage,
-                        minimum_percentage_fee=minimum_rates[0] if minimum_rates else None,
-                        maximum_percentage_fee=maximum_rates[0] if maximum_rates else None,
-                        conditions=conditions,
-                        document_id=document_id,
-                        filename=pdf_path.name,
-                        page=page_idx,
-                        publication_date=publication_date,
-                        effective_date=effective_date,
-                        source_updated_date=source_updated_date,
-                        record_type="table_row",
-                        raw_text=raw_text,
-                    )
+                record = FinancialRecord(
+                    bank=bank,
+                    category=section_category,
+                    channel=section_channels[0] if section_channels else None,
+                    description=description,
+                    fee=None if has_bounds else minimum_fee,
+                    currency=currency,
+                    minimum_fee=minimum_fee if has_bounds else None,
+                    maximum_fee=maximum_fee if has_bounds else None,
+                    percentage_fee=percentage,
+                    minimum_percentage_fee=minimum_rates[0] if minimum_rates else None,
+                    maximum_percentage_fee=maximum_rates[0] if maximum_rates else None,
+                    conditions=conditions,
+                    document_id=document_id,
+                    filename=pdf_path.name,
+                    page=page_idx,
+                    publication_date=publication_date,
+                    effective_date=effective_date,
+                    source_updated_date=source_updated_date,
+                    record_type="table_row",
+                    raw_text=raw_text,
                 )
-    return records
+                records.append(record)
+                if section_channels:
+                    channel_replicas.extend(
+                        record.model_copy(update={"channel": channel})
+                        for channel in section_channels[1:]
+                    )
+    return records + channel_replicas

@@ -72,6 +72,19 @@ def test_normalization_does_not_promote_condition_percentage_to_fee_rate():
     assert normalized.percentage_fee is None
 
 
+def test_normalization_does_not_infer_channel_from_unrelated_raw_text():
+    record = FinancialRecord(
+        bank="Akbank",
+        description="4.3.1.3.1 8.300 TL ve Altı",
+        document_id="akbank_v1",
+        filename="tarife.pdf",
+        page=14,
+        raw_text="8.300 TL ve Altı | Akbank Mobil'e Giriş",
+    )
+
+    assert normalize_record(record, 0).channel is None
+
+
 def test_document_manager_dedup_versioning_and_delete(tmp_path: Path):
     raw_dir = tmp_path / "raw"
     proc_dir = tmp_path / "processed"

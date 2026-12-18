@@ -1,6 +1,6 @@
 import re
 from decimal import Decimal
-from typing import List, Literal, Optional, Protocol
+from typing import List, Literal, Optional, Protocol, Tuple
 from pydantic import BaseModel, Field
 
 from app.ingestion.normalizer import (
@@ -12,6 +12,11 @@ from app.ingestion.normalizer import (
 from app.ingestion.schemas import FinancialRecord
 from app.retrieval.hybrid_retriever import HybridSearchResult
 from app.services.evidence import has_fee_evidence, record_from_search_result
+from app.services.tariff_matching import (
+    amount_is_in_tier,
+    extract_query_amount,
+    extract_tier_band,
+)
 
 NOT_FOUND_MESSAGE = "Bu bilgi mevcut tarifelerde bulunamadı."
 
@@ -29,6 +34,7 @@ _CATEGORY_PATTERNS = (
     ("Credit Card", r"kredi kart[ıi]|credit card|kart aidatı|kart ücreti|card fee"),
     ("Cash Withdrawal", r"nakit çekim|para çekme|cash withdrawal|(?<!\w)atm(?!\w)"),
     ("Account", r"hesap işletim|hesap isletim|vadesiz|mevduat|account maintenance"),
+    ("Other Banking Fees", r"(?<!\w)swift(?!\w)"),
 )
 _UNSUPPORTED_ASSET_PATTERN = re.compile(
     r"(?<!\w)(?:kripto|bitcoin|btc|ethereum|eth|nft|defi|usdt|usdc|dai|"
@@ -65,7 +71,7 @@ class AnswerSource(BaseModel):
 class FeeAnswer(BaseModel):
     """Structured answer whose financial values are taken from one tariff record."""
 
-    status: Literal["answered", "not_found"]
+    status: Literal["answered", "not_found", "needs_clarification"]
     answer: str
     bank: Optional[str] = None
     category: Optional[str] = None
@@ -203,6 +209,32 @@ class DeterministicAnswerService:
             channel=channel,
         )
 
+    @staticmethod
+    def _needs_clarification(
+        message: str,
+        bank: Optional[str] = None,
+        category: Optional[str] = None,
+        channel: Optional[str] = None,
+    ) -> FeeAnswer:
+        return FeeAnswer(
+            status="needs_clarification",
+            answer=message,
+            bank=bank,
+            category=category,
+            channel=channel,
+        )
+
+    @staticmethod
+    def _fee_signature(record: FinancialRecord) -> Tuple[Optional[Decimal], ...]:
+        return (
+            record.fee,
+            record.minimum_fee,
+            record.maximum_fee,
+            record.percentage_fee,
+            record.minimum_percentage_fee,
+            record.maximum_percentage_fee,
+        )
+
     def answer(
         self,
         query: str,
@@ -221,12 +253,13 @@ class DeterministicAnswerService:
         requested_bank = normalize_bank_name(bank) if bank else self._detect_bank(query)
         if category:
             requested_category = normalize_category(category)
-            if requested_category == "Other Banking Fees":
-                requested_category = category
+            if (
+                requested_category == "Other Banking Fees"
+                and self._detect_category(query) != "Other Banking Fees"
+            ):
+                requested_category = None
         else:
             requested_category = self._detect_category(query)
-        if requested_category == "Other Banking Fees":
-            requested_category = None
         requested_channel = self._detect_channel(query)
         if channel is not None:
             requested_channel = self._detect_channel(channel) or channel
@@ -276,8 +309,17 @@ class DeterministicAnswerService:
             if record.bank == selected.bank
             and record.document_id == selected.document_id
             and record.category == selected.category
-            and record.channel == selected.channel
-            and record.description.casefold() == selected.description.casefold()
+            and (requested_channel is None or record.channel == requested_channel)
+            and re.sub(
+                r"^\s*\d+(?:\.\d+)+\s*",
+                "",
+                record.description,
+            ).casefold()
+            == re.sub(
+                r"^\s*\d+(?:\.\d+)+\s*",
+                "",
+                selected.description,
+            ).casefold()
         ]
         currencies = {
             record.currency
@@ -285,11 +327,83 @@ class DeterministicAnswerService:
             if record.currency is not None
         }
         if requested_currency is None and len(currencies) > 1:
-            return self._not_found(
+            currency_names = ", ".join(sorted(currencies))
+            return self._needs_clarification(
+                f"Bu ücret {currency_names} para birimlerinde listelenmiş. "
+                "Lütfen para birimini belirtin.",
                 selected.bank,
                 selected.category,
                 selected.channel,
             )
+
+        tier_records = [
+            record
+            for record in eligible
+            if record.bank == selected.bank
+            and record.document_id == selected.document_id
+            and record.category == selected.category
+            and (requested_channel is None or record.channel == requested_channel)
+            and record.currency == selected.currency
+            and extract_tier_band(record.description) is not None
+        ]
+        tier_bands = {
+            extract_tier_band(record.description)
+            for record in tier_records
+        }
+        transaction_amount = extract_query_amount(query) if tier_records else None
+        if tier_records:
+            channels = {record.channel for record in tier_records}
+            if transaction_amount is None and len(tier_bands) > 1:
+                details = "transfer tutarını"
+                if requested_channel is None and len(channels) > 1:
+                    details += " ve kanalı"
+                return self._needs_clarification(
+                    f"Bu ücret işlem tutarına göre değişiyor. Lütfen {details} belirtin.",
+                    selected.bank,
+                    selected.category,
+                    requested_channel,
+                )
+            if (
+                transaction_amount is None
+                and requested_channel is None
+                and len(channels) > 1
+                and len({self._fee_signature(record) for record in tier_records}) > 1
+            ):
+                return self._needs_clarification(
+                    "Bu ücret işlem kanalına göre değişiyor. Lütfen kanalı belirtin.",
+                    selected.bank,
+                    selected.category,
+                    requested_channel,
+                )
+
+        if tier_records and transaction_amount is not None:
+            matching_tiers = []
+            for record in tier_records:
+                band = extract_tier_band(record.description)
+                if band is not None and amount_is_in_tier(transaction_amount, band):
+                    matching_tiers.append(record)
+            matching_channels = {record.channel for record in matching_tiers}
+            if requested_channel is None and len(matching_channels) > 1:
+                return self._needs_clarification(
+                    "Bu tutar birden fazla işlem kanalında ücretlendiriliyor. "
+                    "Lütfen kanalı belirtin.",
+                    selected.bank,
+                    selected.category,
+                    requested_channel,
+                )
+            signatures = {
+                (self._fee_signature(record), record.conditions)
+                for record in matching_tiers
+            }
+            if not matching_tiers or len(signatures) > 1:
+                return self._needs_clarification(
+                    "Belirtilen tutar tek bir tarife dilimiyle eşleştirilemedi. "
+                    "Lütfen işlem tutarını veya tarife aralığını kontrol edin.",
+                    selected.bank,
+                    selected.category,
+                    selected.channel,
+                )
+            selected = matching_tiers[0]
 
         source = AnswerSource(
             document_id=selected.document_id,

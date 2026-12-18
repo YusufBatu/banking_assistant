@@ -4,6 +4,13 @@ from typing import Any, Dict
 
 from app.ingestion.schemas import FinancialRecord
 
+_CHANNEL_SEARCH_TERMS = {
+    "mobile": "mobil mobile cep",
+    "internet": "internet web dijital",
+    "branch": "şube sube gişe branch",
+    "atm": "atm paramatik",
+}
+
 
 def date_ordinal(value: str, field_name: str) -> int:
     try:
@@ -15,9 +22,20 @@ def date_ordinal(value: str, field_name: str) -> int:
 def record_text(record: FinancialRecord) -> str:
     raw_text = record.raw_text.strip()
     description = record.description.strip()
-    if raw_text and description.casefold() not in raw_text.casefold():
-        return f"{description}\n{raw_text}"
-    return raw_text or description
+    content = (
+        f"{description}\n{raw_text}"
+        if raw_text and description.casefold() not in raw_text.casefold()
+        else raw_text or description
+    )
+    context = [
+        record.bank,
+        record.category,
+        record.transaction_type,
+        record.channel,
+        _CHANNEL_SEARCH_TERMS.get((record.channel or "").casefold()),
+    ]
+    searchable_context = " ".join(value for value in context if value)
+    return f"{searchable_context}\n{content}" if searchable_context else content
 
 
 def record_metadata(record: FinancialRecord) -> Dict[str, Any]:

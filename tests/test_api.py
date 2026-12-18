@@ -53,13 +53,15 @@ def _result(
     *,
     fee: str = "1.00",
     document_id: str = "akbank_v1_12345678",
+    description: str = "EFT transfer fee",
+    channel: str = "Internet",
 ) -> HybridSearchResult:
     record = FinancialRecord(
         bank=bank,
         category="EFT",
         transaction_type="EFT transfer",
-        channel="Internet",
-        description="EFT transfer fee",
+        channel=channel,
+        description=description,
         fee=Decimal(fee),
         currency="TRY",
         document_id=document_id,
@@ -134,6 +136,40 @@ def test_search_returns_ranked_records_and_source(client, api_state):
     assert retriever.calls[-1][2]["bank"] == "Akbank"
 
 
+def test_search_with_amount_returns_only_matching_channel_and_fee_tier(client, api_state):
+    retriever, _ = api_state
+    retriever.results = [
+        _result(
+            description="4.3.1.1.2 8.300,01 - 399.000 TL arası",
+            fee="15.96",
+            channel="Mobile",
+        ),
+        _result(
+            description="4.3.1.1.1 8.300 TL ve Altı",
+            fee="7.97",
+            channel="Mobile",
+        ),
+        _result(
+            description="4.3.1.2.1 8.300 TL ve Altı",
+            fee="27.84",
+            channel="ATM",
+        ),
+    ]
+
+    response = client.post(
+        "/search",
+        json={"query": "Akbank mobil EFT 8.000 TL", "bank": "Akbank", "limit": 5},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body["results"]) == 1
+    assert body["results"][0]["record"]["description"] == "4.3.1.1.1 8.300 TL ve Altı"
+    assert body["results"][0]["record"]["fee"] == "7.97"
+    assert retriever.calls[-1][1] == 50
+    assert retriever.calls[-1][2]["channel"] == "Mobile"
+
+
 def test_ask_returns_deterministic_answer_with_citation(client, api_state):
     retriever, _ = api_state
 
@@ -149,6 +185,25 @@ def test_ask_returns_deterministic_answer_with_citation(client, api_state):
     assert body["sources"][0]["page"] == 4
     assert body["duration_ms"] >= 0
     assert retriever.calls[0][2]["bank"] == "Akbank"
+
+
+def test_ask_returns_needs_clarification_for_unspecified_fee_tier(client, api_state):
+    retriever, _ = api_state
+    retriever.results = [
+        _result(description="4.3.1.1.1 8.300 TL ve Altı"),
+        _result(fee="2.00", description="4.3.1.1.2 8.300,01 - 399.000 TL arası"),
+        _result(fee="3.00", description="4.3.1.1.3 399.000 TL üstü"),
+    ]
+
+    response = client.post(
+        "/ask",
+        json={"query": "Akbank EFT ücreti ne kadar?", "bank": "Akbank", "category": "EFT"},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "needs_clarification"
+    assert "transfer tutarını belirtin" in body["answer"]
 
 
 def test_compare_returns_comparable_bank_evidence(client, api_state):

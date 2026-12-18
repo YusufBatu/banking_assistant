@@ -99,6 +99,33 @@ class ChromaVectorStore:
             collection.delete(ids=sorted(stale_ids))
         return len(records)
 
+    def document_is_current(self, records: Sequence[FinancialRecord]) -> bool:
+        """Check whether persisted documents and metadata match current records."""
+        if not records:
+            return False
+        document_ids = {record.document_id for record in records}
+        if len(document_ids) != 1:
+            raise ValueError("All records in one document check must share a document_id.")
+
+        document_id = records[0].document_id
+        existing = self._get_collection().get(
+            where={"document_id": document_id},
+            include=["documents", "metadatas"],
+        )
+        indexed = {
+            record_id: (text, metadata)
+            for record_id, text, metadata in zip(
+                existing["ids"],
+                existing["documents"],
+                existing["metadatas"],
+            )
+        }
+        expected = {
+            f"{document_id}_{index}": (record_text(record), record_metadata(record))
+            for index, record in enumerate(records)
+        }
+        return indexed == expected
+
     def search(
         self,
         query: str,

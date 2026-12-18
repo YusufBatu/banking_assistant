@@ -28,8 +28,14 @@ from app.api.schemas import (
     SUPPORTED_BANKS,
 )
 from app.core.config import settings
+from app.ingestion.normalizer import normalize_channel
 from app.services.answer_service import AnswerSource
 from app.services.evidence import record_from_search_result
+from app.services.tariff_matching import (
+    amount_is_in_tier,
+    extract_query_amount,
+    extract_tier_band,
+)
 
 logger = logging.getLogger(__name__)
 router = APIRouter(
@@ -55,16 +61,39 @@ async def health_check() -> HealthResponse:
 async def search(request: Request, payload: SearchRequest) -> SearchResponse:
     started_at = time.perf_counter()
     retriever = request.app.state.hybrid_retriever
+    requested_amount = extract_query_amount(payload.query)
+    requested_channel = payload.channel or normalize_channel(payload.query)
     results = await run_in_threadpool(
         retriever.search,
         payload.query,
-        payload.limit,
+        50 if requested_amount is not None else payload.limit,
         bank=payload.bank,
         category=payload.category,
-        channel=payload.channel,
+        channel=requested_channel,
         effective_date=payload.effective_date,
         document_id=payload.document_id,
     )
+
+    if requested_channel is not None:
+        results = [
+            result
+            for result in results
+            if record_from_search_result(result).channel == requested_channel
+        ]
+    if requested_amount is not None:
+        tiered_results = []
+        for result in results:
+            record = record_from_search_result(result)
+            tier = extract_tier_band(record.description)
+            if tier is not None:
+                tiered_results.append(
+                    (result, amount_is_in_tier(requested_amount, tier))
+                )
+        if tiered_results:
+            results = [
+                result for result, matches in tiered_results if matches
+            ]
+    results = results[: payload.limit]
 
     items: List[SearchResultItem] = []
     for rank, result in enumerate(results, start=1):

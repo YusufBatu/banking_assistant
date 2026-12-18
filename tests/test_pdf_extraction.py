@@ -142,11 +142,192 @@ def test_table_section_category_takes_precedence_over_fast_condition(tmp_path: P
     with patch("app.ingestion.table_extractor.pdfplumber.open", return_value=fake_pdf):
         records = extract_tables_as_records(pdf_path, bank="Akbank", document_id="akbank_v1")
 
-    assert len(records) == 2
+    assert len(records) == 3
     assert records[0].category == "EFT"
+    assert records[0].channel == "Mobile"
     assert normalize_record(records[0], 0).category == "EFT"
     assert records[1].category is None
     assert normalize_record(records[1], 1).category == "Other Banking Fees"
+    assert records[2].category == "EFT"
+    assert records[2].channel == "Internet"
+    assert records[2].raw_text == records[0].raw_text
+
+
+def test_section_category_and_channel_are_inherited_across_pdf_pages(tmp_path: Path):
+    pdf_path = tmp_path / "eft.pdf"
+    pdf_path.write_bytes(b"mock pdf")
+    headers = [
+        "Hizmet Türü",
+        "Asgari Tutar",
+        "Asgari Oran",
+        "Azami Tutar",
+        "Azami Oran",
+        "Açıklama",
+        "Güncelleme Tarihi",
+    ]
+    first_page = MagicMock()
+    first_page.extract_tables.return_value = [[
+        headers,
+        ["4.3.1 Elektronik Fon Transferi (EFT) Ücreti", "", "", "", "", "", ""],
+        ["4.3.1.1 Mobil Bankacılığı ve İnternet Bankacılığı", "", "", "", "", "", ""],
+    ]]
+    second_page = MagicMock()
+    second_page.extract_tables.return_value = [[
+        headers,
+        [
+            "4.3.1.1.1 8.300 TL ve Altı",
+            "7,97 TL",
+            "",
+            "7,97 TL",
+            "",
+            "FAST sistemi üzerinden yapılan işlemler için de aynı ücret uygulanır.",
+            "13.01.2026",
+        ],
+    ]]
+    fake_pdf = MagicMock()
+    fake_pdf.__enter__.return_value = fake_pdf
+    fake_pdf.pages = [first_page, second_page]
+
+    with patch("app.ingestion.table_extractor.pdfplumber.open", return_value=fake_pdf):
+        records = extract_tables_as_records(pdf_path, bank="Akbank", document_id="akbank_v1")
+
+    assert [(record.category, record.channel, record.page) for record in records] == [
+        ("EFT", "Mobile", 2),
+        ("EFT", "Internet", 2),
+    ]
+
+
+def test_unstructured_mobile_banner_does_not_override_channel_section(tmp_path: Path):
+    pdf_path = tmp_path / "eft.pdf"
+    pdf_path.write_bytes(b"mock pdf")
+    headers = [
+        "Hizmet Türü",
+        "Asgari Tutar",
+        "Asgari Oran",
+        "Azami Tutar",
+        "Azami Oran",
+        "Açıklama",
+        "Güncelleme Tarihi",
+    ]
+    page = MagicMock()
+    page.extract_tables.return_value = [[
+        headers,
+        ["4.3.1 Elektronik Fon Transferi (EFT) Ücreti", "", "", "", "", "", ""],
+        ["4.3.1.1 Mobil Bankacılık ve İnternet Bankacılığı", "", "", "", "", "", ""],
+        ["Akbank Mobil'e Giriş", "", "", "", "", "", ""],
+        ["4.3.1.3 Diğer Kanallar", "", "", "", "", "", ""],
+        [
+            "4.3.1.3.1 8.300 TL ve Altı",
+            "39,87 TL",
+            "",
+            "39,87 TL",
+            "",
+            "",
+            "",
+        ],
+    ]]
+    fake_pdf = MagicMock()
+    fake_pdf.__enter__.return_value = fake_pdf
+    fake_pdf.pages = [page]
+
+    with patch("app.ingestion.table_extractor.pdfplumber.open", return_value=fake_pdf):
+        records = extract_tables_as_records(pdf_path, bank="Akbank", document_id="akbank_v1")
+
+    other_channel_record = next(
+        record for record in records if record.description.startswith("4.3.1.3.1")
+    )
+    assert other_channel_record.category == "EFT"
+    assert other_channel_record.channel is None
+
+
+def test_price_amounts_are_not_treated_as_section_codes(tmp_path: Path):
+    pdf_path = tmp_path / "eft.pdf"
+    pdf_path.write_bytes(b"mock pdf")
+    headers = [
+        "",
+        "Hizmet Türü",
+        "Asgari Tutar",
+        "Asgari Oran",
+        "Azami Tutar",
+        "Azami Oran",
+        "Açıklama",
+        "Güncelleme Tarihi",
+    ]
+    page = MagicMock()
+    page.extract_tables.return_value = [[
+        headers,
+        ["", "3.3.1 Elektronik Fon Transferi (EFT) Ücreti", "", "", "", "", "", ""],
+        ["", "3.3.1.1 Mobil Bankacılık ve İnternet Bankacılığı", "", "", "", "", "", ""],
+        ["3.3.1.1.1", "8.300 TL ve altı", "7,97 TL", "", "7,97 TL", "", "", ""],
+        ["3.3.1.3.1", "8.300 TL ve altı", "39,87 TL", "", "39,87 TL", "", "", ""],
+    ]]
+    fake_pdf = MagicMock()
+    fake_pdf.__enter__.return_value = fake_pdf
+    fake_pdf.pages = [page]
+
+    with patch("app.ingestion.table_extractor.pdfplumber.open", return_value=fake_pdf):
+        records = extract_tables_as_records(pdf_path, bank="Garanti BBVA", document_id="garanti_v1")
+
+    mobile_records = [record for record in records if record.minimum_fee == Decimal("7.97")]
+    other_channel_records = [
+        record for record in records if record.minimum_fee == Decimal("39.87")
+    ]
+    assert {record.channel for record in mobile_records} == {"Mobile", "Internet"}
+    assert len(other_channel_records) == 1
+    assert other_channel_records[0].channel is None
+    assert other_channel_records[0].category == "EFT"
+
+
+def test_cookie_overlay_recovers_clean_tariff_row_from_page_text(tmp_path: Path):
+    pdf_path = tmp_path / "akbank.pdf"
+    pdf_path.write_bytes(b"mock pdf")
+    headers = [
+        "Hizmet Türü",
+        "Asgari Tutar",
+        "Asgari Oran",
+        "Azami Tutar",
+        "Azami Oran",
+        "Açıklama",
+        "Güncelleme Tarihi",
+    ]
+    page = MagicMock()
+    page.extract_text.return_value = (
+        "4.3.1.2.1 8.300 TL ve Altı 27,84 TL 27,84 TL "
+        "işlemler için de 13.01.2026"
+    )
+    page.extract_tables.return_value = [[
+        headers,
+        ["4.3.1 Elektronik Fon Transferi (EFT) Ücreti", "", "", "", "", "", ""],
+        ["4.3.1.2 ATM", "", "", "", "", "", ""],
+        [
+            "Akbank.com ziyareti ve çerez ayarları 4.3.1.2.1 "
+            "8.300 TL ve Altı 27,84 TL 27,84 TL",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+        ],
+    ]]
+    fake_pdf = MagicMock()
+    fake_pdf.__enter__.return_value = fake_pdf
+    fake_pdf.pages = [page]
+
+    with patch("app.ingestion.table_extractor.pdfplumber.open", return_value=fake_pdf):
+        records = extract_tables_as_records(
+            pdf_path,
+            bank="Akbank",
+            document_id="akbank_v1",
+        )
+
+    assert len(records) == 1
+    assert records[0].description == "4.3.1.2.1 8.300 TL ve Altı"
+    assert records[0].category == "EFT"
+    assert records[0].channel == "ATM"
+    assert records[0].minimum_fee == Decimal("27.84")
+    assert records[0].maximum_fee == Decimal("27.84")
+    assert records[0].source_updated_date == "2026-01-13"
 
 
 def test_unmapped_table_uses_only_distinct_fee_cells_not_description_or_conditions(

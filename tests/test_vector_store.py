@@ -75,7 +75,9 @@ def test_persistent_index_search_filters_and_returns_source(tmp_path: Path):
     assert results[0].metadata["filename"] == "akbank-tarife.pdf"
     assert results[0].metadata["page"] == 2
     assert results[0].metadata["fee"] == "10.50"
-    assert results[0].text == "Mobil EFT ücreti | 10,50 TL"
+    assert results[0].text == (
+        "Akbank EFT Mobile mobil mobile cep\nMobil EFT ücreti | 10,50 TL"
+    )
 
 
 def test_reindexing_document_removes_stale_records(tmp_path: Path):

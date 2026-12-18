@@ -46,6 +46,8 @@ def make_record(
     channel: Optional[str] = "Mobile",
     transaction_type: Optional[str] = "Giden EFT",
     fee: Optional[Decimal] = Decimal("10.00"),
+    minimum_fee: Optional[Decimal] = None,
+    maximum_fee: Optional[Decimal] = None,
     percentage_fee: Optional[Decimal] = None,
     currency: Optional[str] = "TRY",
     effective_date: Optional[str] = "2026-01-01",
@@ -59,6 +61,8 @@ def make_record(
         transaction_type=transaction_type,
         description=description,
         fee=fee,
+        minimum_fee=minimum_fee,
+        maximum_fee=maximum_fee,
         percentage_fee=percentage_fee,
         currency=currency,
         document_id=document_id or f"{bank.lower().replace(' ', '_')}_v1",
@@ -105,6 +109,37 @@ def test_comparison_uses_decimal_and_returns_both_sources():
     assert retriever.calls[0]["bank"] == "Akbank"
     assert retriever.calls[1]["bank"] == "Garanti BBVA"
     assert retriever.calls[0]["channel"] == "Mobile"
+
+
+def test_comparison_preserves_amounts_when_removing_section_numbers():
+    akbank = make_record(
+        "Akbank",
+        description="4.3.1.1.1 8.300 TL ve Altı",
+        transaction_type=None,
+    )
+    garanti = make_record(
+        "Garanti BBVA",
+        description="8.300 TL ve altı",
+        transaction_type=None,
+    )
+    service = FeeComparisonService(
+        StaticRetriever(
+            {
+                "Akbank": [as_result(akbank)],
+                "Garanti BBVA": [as_result(garanti)],
+            }
+        )
+    )
+
+    result = service.compare(
+        "8.000 TL mobil EFT ücreti",
+        ["Akbank", "Garanti BBVA"],
+        category="EFT",
+        channel="Mobile",
+    )
+
+    assert result.comparisons[0].status == "comparable"
+    assert result.comparisons[0].fee_difference == Decimal("0.00")
 
 
 def test_different_or_unknown_effective_dates_are_not_compared():
@@ -260,6 +295,178 @@ def test_multiple_currencies_are_ambiguous_without_currency_filter():
     assert result.banks[0].status == "ambiguous"
     assert result.status == "partially_comparable"
     assert result.comparisons[0].fee_difference is None
+
+
+def test_amount_tiered_comparison_uses_the_matching_tier_for_each_bank():
+    def tiers(bank, low_fee, middle_fee, high_fee, bounded=False):
+        fees = [low_fee, middle_fee, high_fee]
+        descriptions = [
+            "4.3.1.1.1 8.300 TL ve altı",
+            "4.3.1.1.2 8.300,01-399.000 TL arası",
+            "4.3.1.1.3 399.000 TL üstü",
+        ]
+        records = []
+        for index, (description, fee) in enumerate(zip(descriptions, fees), start=1):
+            records.append(
+                make_record(
+                    bank,
+                    description=description,
+                    transaction_type="EFT transfer",
+                    fee=None if bounded else fee,
+                    minimum_fee=fee if bounded else None,
+                    maximum_fee=fee if bounded else None,
+                    page=index,
+                )
+            )
+        results = [as_result(record) for record in records]
+        return [results[1], results[0], results[2]]
+
+    service = FeeComparisonService(
+        StaticRetriever(
+            {
+                "Akbank": tiers(
+                    "Akbank",
+                    Decimal("7.97"),
+                    Decimal("15.96"),
+                    Decimal("199.41"),
+                ),
+                "Garanti BBVA": tiers(
+                    "Garanti BBVA",
+                    Decimal("27.84"),
+                    Decimal("55.69"),
+                    Decimal("398.83"),
+                    bounded=True,
+                ),
+            }
+        )
+    )
+
+    result = service.compare(
+        "8.000 TL EFT ücreti",
+        ["Akbank", "Garanti BBVA"],
+        category="EFT",
+        channel="Mobile",
+        currency="TRY",
+    )
+
+    assert result.banks[0].fee == Decimal("7.97")
+    assert result.banks[1].minimum_fee == Decimal("27.84")
+    assert result.comparisons[0].status == "comparable"
+    assert result.comparisons[0].fee_difference == Decimal("19.87")
+
+
+def test_comparison_selects_tiers_without_section_numbers():
+    descriptions = (
+        "8.300 TL ve altı",
+        "8.300,01-399.000 TL arası",
+        "399.000,01 TL ve üstü",
+    )
+    fees_by_bank = {
+        "Akbank": (Decimal("7.97"), Decimal("15.96"), Decimal("199.41")),
+        "Garanti BBVA": (Decimal("27.84"), Decimal("55.69"), Decimal("398.83")),
+    }
+    results_by_bank = {
+        bank: [
+            as_result(
+                make_record(
+                    bank,
+                    description=description,
+                    channel="Mobile",
+                    fee=None,
+                    minimum_fee=fee,
+                    maximum_fee=fee,
+                    page=index,
+                )
+            )
+            for index, (description, fee) in enumerate(zip(descriptions, fees), start=1)
+        ]
+        for bank, fees in fees_by_bank.items()
+    }
+    service = FeeComparisonService(StaticRetriever(results_by_bank))
+
+    result = service.compare(
+        "8.000 TL EFT ücreti",
+        ["Akbank", "Garanti BBVA"],
+        category="EFT",
+        channel="Mobile",
+        currency="TRY",
+    )
+
+    assert result.banks[0].minimum_fee == Decimal("7.97")
+    assert result.banks[1].minimum_fee == Decimal("27.84")
+
+
+def test_comparison_requests_an_amount_when_fee_tiers_are_ambiguous():
+    records = [
+        as_result(
+            make_record(
+                "Akbank",
+                description=description,
+                page=page,
+            )
+        )
+        for page, description in enumerate(
+            (
+                "4.3.1.1.1 8.300 TL ve altı",
+                "4.3.1.1.2 8.300,01-399.000 TL arası",
+                "4.3.1.1.3 399.000 TL üstü",
+            ),
+            start=1,
+        )
+    ]
+    service = FeeComparisonService(
+        StaticRetriever({"Akbank": records, "Garanti BBVA": records})
+    )
+
+    result = service.compare(
+        "EFT ücreti",
+        ["Akbank", "Garanti BBVA"],
+        category="EFT",
+        channel="Mobile",
+    )
+
+    assert result.banks[0].status == "ambiguous"
+    assert result.status == "not_comparable"
+    assert "tutar" in result.banks[0].reason.casefold()
+
+
+def test_comparison_requests_channel_when_amount_matches_multiple_channels():
+    bank_records = [
+        as_result(
+            make_record(
+                bank,
+                description="4.3.1.1.1 8.300 TL ve altı",
+                channel="Mobile",
+                fee=Decimal("7.97"),
+                page=1,
+            )
+        )
+        for bank in ("Akbank", "Garanti BBVA")
+    ]
+    bank_records += [
+        as_result(
+            make_record(
+                bank,
+                description="4.3.1.2.1 8.300 TL ve altı",
+                channel="ATM",
+                fee=Decimal("15.96"),
+                page=2,
+            )
+        )
+        for bank in ("Akbank", "Garanti BBVA")
+    ]
+    service = FeeComparisonService(
+        StaticRetriever({"Akbank": bank_records, "Garanti BBVA": bank_records})
+    )
+
+    result = service.compare(
+        "8.000 TL EFT ücreti",
+        ["Akbank", "Garanti BBVA"],
+        category="EFT",
+    )
+
+    assert result.banks[0].status == "ambiguous"
+    assert "kanal" in result.banks[0].reason.casefold()
 
 
 def test_comparison_requires_two_distinct_banks_and_category():
