@@ -16,8 +16,6 @@ services:
       EMBEDDING_MODEL_NAME: /models/Bilge-embedding-1B
       EMBEDDING_DEVICE: cpu
       EMBEDDING_BATCH_SIZE: "${EMBEDDING_BATCH_SIZE:-1}"
-      RERANKER_ENABLED: "false"
-      RERANKER_DEVICE: cpu
       MAX_UPLOAD_SIZE_MB: "${MAX_UPLOAD_SIZE_MB:-25}"
       HF_HOME: /home/app/.cache/huggingface
       HF_HUB_CACHE: /home/app/.cache/huggingface/hub

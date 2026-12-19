@@ -24,6 +24,8 @@ data/processed/*
 # Local model weights & archives
 Bilge-embedding-1B/
 *.zip
+epic.txt
+frontend/tsconfig.tsbuildinfo
 
 # IDE & OS
 .vscode/
