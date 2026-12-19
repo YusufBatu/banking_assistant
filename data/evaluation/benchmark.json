@@ -151,7 +151,7 @@
       "maximum_percentage_fee": null
     },
     {
-      "record_id": "akbank_ticari_ucret_masraf_v1_59",
+      "record_id": "akbank_ticari_ucret_masraf_v1_60",
       "bank": "Akbank",
       "category": "Havale",
       "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -166,7 +166,7 @@
       "maximum_percentage_fee": null
     },
     {
-      "record_id": "akbank_ticari_ucret_masraf_v1_60",
+      "record_id": "akbank_ticari_ucret_masraf_v1_61",
       "bank": "Akbank",
       "category": "Havale",
       "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -181,7 +181,7 @@
       "maximum_percentage_fee": null
     },
     {
-      "record_id": "akbank_ticari_ucret_masraf_v1_61",
+      "record_id": "akbank_ticari_ucret_masraf_v1_62",
       "bank": "Akbank",
       "category": "Havale",
       "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -241,7 +241,7 @@
       "maximum_percentage_fee": null
     },
     {
-      "record_id": "akbank_ticari_ucret_masraf_v1_70",
+      "record_id": "akbank_ticari_ucret_masraf_v1_71",
       "bank": "Akbank",
       "category": "Credit Card",
       "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -256,7 +256,7 @@
       "maximum_percentage_fee": "3.33"
     },
     {
-      "record_id": "akbank_ticari_ucret_masraf_v1_86",
+      "record_id": "akbank_ticari_ucret_masraf_v1_87",
       "bank": "Akbank",
       "category": "Credit Card",
       "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -271,7 +271,7 @@
       "maximum_percentage_fee": "3.39"
     },
     {
-      "record_id": "akbank_ticari_ucret_masraf_v1_105",
+      "record_id": "akbank_ticari_ucret_masraf_v1_106",
       "bank": "Akbank",
       "category": "Credit Card",
       "document_id": "akbank_ticari_ucret_masraf_v1",
@@ -437,45 +437,340 @@
     }
   ],
   "cases": [
-    {"case_id": "eft-akbank-low", "query": "Akbank 8.300 TL ve altı EFT işlem ücreti nedir?", "kind": "single", "category": "EFT", "expected_records": ["akbank_ticari_ucret_masraf_v1_47"]},
-    {"case_id": "eft-akbank-middle", "query": "Akbank tarifesinde 8.300,01 ile 399.000 TL arası EFT ücreti kaç TL?", "kind": "single", "category": "EFT", "expected_records": ["akbank_ticari_ucret_masraf_v1_48"]},
-    {"case_id": "eft-akbank-high", "query": "Akbank'ta 399.000 TL üzerindeki EFT transferinin ücreti nedir?", "kind": "single", "category": "EFT", "expected_records": ["akbank_ticari_ucret_masraf_v1_49"]},
-    {"case_id": "eft-garanti-low", "query": "Garanti BBVA EFT 8.300 TL altı işlem ücreti ne kadar?", "kind": "single", "category": "EFT", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45"]},
-    {"case_id": "eft-garanti-middle", "query": "Garanti BBVA 8.300,01-399.000 TL arası EFT ücreti nedir?", "kind": "single", "category": "EFT", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46"]},
-    {"case_id": "eft-garanti-high", "query": "Garanti BBVA'da 399.000 TL üzeri EFT işlem bedeli nedir?", "kind": "single", "category": "EFT", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47"]},
-    {"case_id": "fast-garanti-low", "query": "Garanti BBVA FAST 8.300 TL'ye kadar transfer ücreti nedir?", "kind": "single", "category": "FAST", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_79"]},
-    {"case_id": "fast-garanti-middle", "query": "Garanti BBVA 8.300,01-399.000 TL FAST transferinden ne kadar ücret alıyor?", "kind": "single", "category": "FAST", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_80"]},
-    {"case_id": "havale-akbank-low", "query": "Akbank 8.300 TL altı havale işlemi ücreti nedir?", "kind": "single", "category": "Havale", "expected_records": ["akbank_ticari_ucret_masraf_v1_59"]},
-    {"case_id": "havale-garanti-low", "query": "Garanti BBVA tarifesinde düşük tutarlı havale ücreti kaç TL?", "kind": "single", "category": "Havale", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60"]},
-    {"case_id": "card-akbank-sgk", "query": "Akbank kredi kartıyla SGK primi ödemesinde asgari ücret ve komisyon oranı nedir?", "kind": "single", "category": "Credit Card", "expected_records": ["akbank_ticari_ucret_masraf_v1_70"]},
-    {"case_id": "card-akbank-pos", "query": "Akbank peşin kredi kartı üye işyeri komisyon oranı kaç?", "kind": "single", "category": "Credit Card", "expected_records": ["akbank_ticari_ucret_masraf_v1_86"]},
-    {"case_id": "card-akbank-blocked", "query": "Akbank kredi kartı bloke çözüm ücreti oranı nedir?", "kind": "single", "category": "Credit Card", "expected_records": ["akbank_ticari_ucret_masraf_v1_105"]},
-    {"case_id": "card-garanti-annual", "query": "Garanti BBVA ticari ana kartın yıllık üyelik ücreti hangi aralıktadır?", "kind": "single", "category": "Credit Card", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114"]},
-    {"case_id": "card-garanti-incoming", "query": "Garanti BBVA kredi kartına gelen uluslararası transfer komisyonu nedir?", "kind": "single", "category": "Credit Card", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116"]},
-    {"case_id": "card-garanti-outgoing", "query": "Garanti BBVA kredi kartından yurt dışına para gönderme ücretleri nedir?", "kind": "single", "category": "Credit Card", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_117"]},
-    {"case_id": "card-akbank-sgk-paraphrase", "query": "Akbank tarifesinde kartla SGK prim ödemesinin alt sınırı ve yüzdesi nedir?", "kind": "single", "category": "Credit Card", "expected_records": ["akbank_ticari_ucret_masraf_v1_70"]},
-    {"case_id": "card-garanti-annual-paraphrase", "query": "Garanti ticari kredi kartı asıl kart için yıllık ücret alt ve üst limiti nedir?", "kind": "single", "category": "Credit Card", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114"]},
-    {"case_id": "other-garanti-allocation", "query": "Garanti BBVA ticari kredi tahsis ücreti hangi oranda alınır?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0"]},
-    {"case_id": "other-garanti-utilization", "query": "Garanti BBVA Türk lirası nakdi kredi kullandırım komisyonu nedir?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_1"]},
-    {"case_id": "other-garanti-letter", "query": "Garanti BBVA itibar veya referans mektubu düzenleme bedeli nedir?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_3"]},
-    {"case_id": "other-garanti-restructure", "query": "Garanti BBVA kredi yapılandırma ücretinin asgari tutarı ve oranı kaçtır?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_4"]},
-    {"case_id": "other-garanti-commitment", "query": "Garanti BBVA taahhüt ücretinin oranı nedir?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_5"]},
-    {"case_id": "other-garanti-commitment-breach", "query": "Garanti BBVA taahhüde uymama halinde uygulanan komisyon oranı nedir?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6"]},
-    {"case_id": "other-garanti-statement", "query": "Garanti BBVA ticari hesap basılı ekstresinin gönderim bedeli kaç TL?", "kind": "single", "category": "Other Banking Fees", "expected_records": ["garanti_bbva_ticari_urun_hizmet_ucretleri_v1_81"]},
-    {"case_id": "compare-eft-low", "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.", "kind": "comparison", "category": "EFT", "expected_records": ["akbank_ticari_ucret_masraf_v1_47", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45"]},
-    {"case_id": "compare-eft-middle", "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?", "kind": "comparison", "category": "EFT", "expected_records": ["akbank_ticari_ucret_masraf_v1_48", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46"]},
-    {"case_id": "compare-eft-high", "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.", "kind": "comparison", "category": "EFT", "expected_records": ["akbank_ticari_ucret_masraf_v1_49", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47"]},
-    {"case_id": "compare-havale-low", "query": "Akbank ve Garanti BBVA düşük tutarlı havale ücretleri ne kadar?", "kind": "comparison", "category": "Havale", "expected_records": ["akbank_ticari_ucret_masraf_v1_59", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60"]},
-    {"case_id": "compare-havale-middle", "query": "8.300,01-399.000 TL havale diliminde Akbank ile Garanti BBVA'yı karşılaştır.", "kind": "comparison", "category": "Havale", "expected_records": ["akbank_ticari_ucret_masraf_v1_60", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61"]},
-    {"case_id": "compare-havale-high", "query": "Akbank ve Garanti BBVA'da 399.000 TL üstü havale ücreti nedir?", "kind": "comparison", "category": "Havale", "expected_records": ["akbank_ticari_ucret_masraf_v1_61", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62"]},
-    {"case_id": "compare-loan-allocation", "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.", "kind": "comparison", "category": "Other Banking Fees", "expected_records": ["akbank_ticari_ucret_masraf_v1_0", "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0"]},
-    {"case_id": "unsupported-bitcoin", "query": "Akbank Bitcoin alım satım işlem ücreti nedir?", "kind": "unsupported"},
-    {"case_id": "unsupported-ethereum", "query": "Garanti BBVA Ethereum transfer komisyonu kaç TL?", "kind": "unsupported"},
-    {"case_id": "unsupported-nft", "query": "Akbank NFT saklama hizmeti için ne kadar ücret alıyor?", "kind": "unsupported"},
-    {"case_id": "unsupported-defi", "query": "Garanti BBVA DeFi staking işlem komisyonu nedir?", "kind": "unsupported"},
-    {"case_id": "unsupported-crypto-wallet", "query": "Akbank kripto cüzdanından para çekme ücreti kaç?", "kind": "unsupported"},
-    {"case_id": "unsupported-token", "query": "Garanti BBVA token listeleme ücretini söyler misin?", "kind": "unsupported"},
-    {"case_id": "unsupported-mining", "query": "Akbank kripto madenciliği transfer ücreti nedir?", "kind": "unsupported"},
-    {"case_id": "unsupported-stablecoin", "query": "Garanti BBVA USDT yatırma ve çekme ücretleri nelerdir?", "kind": "unsupported"}
+    {
+      "case_id": "eft-akbank-low",
+      "query": "Akbank 8.300 TL ve altı EFT işlem ücreti nedir?",
+      "kind": "single",
+      "category": "EFT",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_47"
+      ]
+    },
+    {
+      "case_id": "eft-akbank-middle",
+      "query": "Akbank tarifesinde 8.300,01 ile 399.000 TL arası EFT ücreti kaç TL?",
+      "kind": "single",
+      "category": "EFT",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_48"
+      ]
+    },
+    {
+      "case_id": "eft-akbank-high",
+      "query": "Akbank'ta 399.000 TL üzerindeki EFT transferinin ücreti nedir?",
+      "kind": "single",
+      "category": "EFT",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_49"
+      ]
+    },
+    {
+      "case_id": "eft-garanti-low",
+      "query": "Garanti BBVA EFT 8.300 TL altı işlem ücreti ne kadar?",
+      "kind": "single",
+      "category": "EFT",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45"
+      ]
+    },
+    {
+      "case_id": "eft-garanti-middle",
+      "query": "Garanti BBVA 8.300,01-399.000 TL arası EFT ücreti nedir?",
+      "kind": "single",
+      "category": "EFT",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46"
+      ]
+    },
+    {
+      "case_id": "eft-garanti-high",
+      "query": "Garanti BBVA'da 399.000 TL üzeri EFT işlem bedeli nedir?",
+      "kind": "single",
+      "category": "EFT",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47"
+      ]
+    },
+    {
+      "case_id": "fast-garanti-low",
+      "query": "Garanti BBVA FAST 8.300 TL'ye kadar transfer ücreti nedir?",
+      "kind": "single",
+      "category": "FAST",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_79"
+      ]
+    },
+    {
+      "case_id": "fast-garanti-middle",
+      "query": "Garanti BBVA 8.300,01-399.000 TL FAST transferinden ne kadar ücret alıyor?",
+      "kind": "single",
+      "category": "FAST",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_80"
+      ]
+    },
+    {
+      "case_id": "havale-akbank-low",
+      "query": "Akbank 8.300 TL altı havale işlemi ücreti nedir?",
+      "kind": "single",
+      "category": "Havale",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_60"
+      ]
+    },
+    {
+      "case_id": "havale-garanti-low",
+      "query": "Garanti BBVA tarifesinde düşük tutarlı havale ücreti kaç TL?",
+      "kind": "single",
+      "category": "Havale",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60"
+      ]
+    },
+    {
+      "case_id": "card-akbank-sgk",
+      "query": "Akbank kredi kartıyla SGK primi ödemesinde asgari ücret ve komisyon oranı nedir?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_71"
+      ]
+    },
+    {
+      "case_id": "card-akbank-pos",
+      "query": "Akbank peşin kredi kartı üye işyeri komisyon oranı kaç?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_87"
+      ]
+    },
+    {
+      "case_id": "card-akbank-blocked",
+      "query": "Akbank kredi kartı bloke çözüm ücreti oranı nedir?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_106"
+      ]
+    },
+    {
+      "case_id": "card-garanti-annual",
+      "query": "Garanti BBVA ticari ana kartın yıllık üyelik ücreti hangi aralıktadır?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114"
+      ]
+    },
+    {
+      "case_id": "card-garanti-incoming",
+      "query": "Garanti BBVA kredi kartına gelen uluslararası transfer komisyonu nedir?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_116"
+      ]
+    },
+    {
+      "case_id": "card-garanti-outgoing",
+      "query": "Garanti BBVA kredi kartından yurt dışına para gönderme ücretleri nedir?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_117"
+      ]
+    },
+    {
+      "case_id": "card-akbank-sgk-paraphrase",
+      "query": "Akbank tarifesinde kartla SGK prim ödemesinin alt sınırı ve yüzdesi nedir?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_71"
+      ]
+    },
+    {
+      "case_id": "card-garanti-annual-paraphrase",
+      "query": "Garanti ticari kredi kartı asıl kart için yıllık ücret alt ve üst limiti nedir?",
+      "kind": "single",
+      "category": "Credit Card",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_114"
+      ]
+    },
+    {
+      "case_id": "other-garanti-allocation",
+      "query": "Garanti BBVA ticari kredi tahsis ücreti hangi oranda alınır?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0"
+      ]
+    },
+    {
+      "case_id": "other-garanti-utilization",
+      "query": "Garanti BBVA Türk lirası nakdi kredi kullandırım komisyonu nedir?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_1"
+      ]
+    },
+    {
+      "case_id": "other-garanti-letter",
+      "query": "Garanti BBVA itibar veya referans mektubu düzenleme bedeli nedir?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_3"
+      ]
+    },
+    {
+      "case_id": "other-garanti-restructure",
+      "query": "Garanti BBVA kredi yapılandırma ücretinin asgari tutarı ve oranı kaçtır?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_4"
+      ]
+    },
+    {
+      "case_id": "other-garanti-commitment",
+      "query": "Garanti BBVA taahhüt ücretinin oranı nedir?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_5"
+      ]
+    },
+    {
+      "case_id": "other-garanti-commitment-breach",
+      "query": "Garanti BBVA taahhüde uymama halinde uygulanan komisyon oranı nedir?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_6"
+      ]
+    },
+    {
+      "case_id": "other-garanti-statement",
+      "query": "Garanti BBVA ticari hesap basılı ekstresinin gönderim bedeli kaç TL?",
+      "kind": "single",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_81"
+      ]
+    },
+    {
+      "case_id": "compare-eft-low",
+      "query": "Akbank ve Garanti BBVA 8.300 TL altı EFT ücretlerini karşılaştır.",
+      "kind": "comparison",
+      "category": "EFT",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_47",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_45"
+      ]
+    },
+    {
+      "case_id": "compare-eft-middle",
+      "query": "Akbank ile Garanti BBVA'nın orta dilimdeki EFT ücretleri nedir?",
+      "kind": "comparison",
+      "category": "EFT",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_48",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_46"
+      ]
+    },
+    {
+      "case_id": "compare-eft-high",
+      "query": "399.000 TL üzeri EFT için Akbank ve Garanti BBVA ücretlerini karşılaştır.",
+      "kind": "comparison",
+      "category": "EFT",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_49",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_47"
+      ]
+    },
+    {
+      "case_id": "compare-havale-low",
+      "query": "Akbank ve Garanti BBVA düşük tutarlı havale ücretleri ne kadar?",
+      "kind": "comparison",
+      "category": "Havale",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_60",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_60"
+      ]
+    },
+    {
+      "case_id": "compare-havale-middle",
+      "query": "8.300,01-399.000 TL havale diliminde Akbank ile Garanti BBVA'yı karşılaştır.",
+      "kind": "comparison",
+      "category": "Havale",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_61",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_61"
+      ]
+    },
+    {
+      "case_id": "compare-havale-high",
+      "query": "Akbank ve Garanti BBVA'da 399.000 TL üstü havale ücreti nedir?",
+      "kind": "comparison",
+      "category": "Havale",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_62",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_62"
+      ]
+    },
+    {
+      "case_id": "compare-loan-allocation",
+      "query": "Akbank ve Garanti BBVA ticari kredi tahsis ücretlerini karşılaştır.",
+      "kind": "comparison",
+      "category": "Other Banking Fees",
+      "expected_records": [
+        "akbank_ticari_ucret_masraf_v1_0",
+        "garanti_bbva_ticari_urun_hizmet_ucretleri_v1_0"
+      ]
+    },
+    {
+      "case_id": "unsupported-bitcoin",
+      "query": "Akbank Bitcoin alım satım işlem ücreti nedir?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-ethereum",
+      "query": "Garanti BBVA Ethereum transfer komisyonu kaç TL?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-nft",
+      "query": "Akbank NFT saklama hizmeti için ne kadar ücret alıyor?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-defi",
+      "query": "Garanti BBVA DeFi staking işlem komisyonu nedir?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-crypto-wallet",
+      "query": "Akbank kripto cüzdanından para çekme ücreti kaç?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-token",
+      "query": "Garanti BBVA token listeleme ücretini söyler misin?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-mining",
+      "query": "Akbank kripto madenciliği transfer ücreti nedir?",
+      "kind": "unsupported"
+    },
+    {
+      "case_id": "unsupported-stablecoin",
+      "query": "Garanti BBVA USDT yatırma ve çekme ücretleri nelerdir?",
+      "kind": "unsupported"
+    }
   ]
 }

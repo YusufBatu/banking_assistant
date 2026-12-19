@@ -8,7 +8,7 @@ Bu depodaki proje kodu [MIT lisansı](./LICENSE) altındadır. Bilge-embedding-1
 
 ## Proje Özeti
 
-ÜcretPusula, yüklenen banka tarifesi PDF'lerinden finansal ücret kayıtları çıkarır; doğal dil sorgularını semantik ve anahtar kelime aramasıyla ilgili kayıtlara bağlar. Yanıtlar tutarları üretken bir dil modeline hesaplatmaz: ücret alanları yapılandırılmış kayıtlardan gelir, kaynak belge ve PDF sayfası gösterilir. Kanıt bulunamadığında sistem açıkça yanıt vermez; karşılaştırmada eşleşme koşulları doğrulanamıyorsa fark hesaplamaz.
+Bankacılık Ücret ve Komisyon Asistanı, yüklenen banka tarifesi PDF'lerinden finansal ücret kayıtları çıkarır; doğal dil sorgularını semantik ve anahtar kelime aramasıyla ilgili kayıtlara bağlar. Yanıtlar tutarları üretken bir dil modeline hesaplatmaz: ücret alanları yapılandırılmış kayıtlardan gelir, kaynak belge ve PDF sayfası gösterilir. Kanıt bulunamadığında sistem açıkça yanıt vermez; karşılaştırmada eşleşme koşulları doğrulanamıyorsa fark hesaplamaz.
 
 ### Öne Çıkanlar
 
@@ -69,9 +69,9 @@ Bilge-embedding-1B, TÜBİTAK BİLGEM tarafından yayımlanan Türkçe öncelikl
 
 Ekran görüntüleri arayüzü göstermek için sentetik “Banka A/B” adları ve demo verilerle hazırlanmıştır:
 
-![ÜcretPusula ücret sorgulama ekranı](./docs/screenshots/fee-query.png)
+![Bankacılık Ücret ve Komisyon Asistanı ücret sorgulama ekranı](./docs/screenshots/fee-query.png)
 
-![ÜcretPusula banka karşılaştırma ekranı](./docs/screenshots/bank-comparison.png)
+![Bankacılık Ücret ve Komisyon Asistanı banka karşılaştırma ekranı](./docs/screenshots/bank-comparison.png)
 
 ## Kurulum ve Çalıştırma
 
@@ -115,8 +115,8 @@ Gerçek tarife PDF'leri depoya dahil edilmez. Resmi kaynaktan indirdiğiniz PDF'
 
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/ingest" `
-  -F "file=@.\data\raw\akbank.pdf" `
-  -F "bank_name=Akbank" `
+  -F "file=@.\data\raw\banka_a.pdf" `
+  -F "bank_name=Banka A" `
   -F "document_version=v1" `
   -F "effective_date=2025-01-01"
 ```
@@ -136,27 +136,46 @@ curl.exe -X POST "http://127.0.0.1:8000/ingest" `
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/ask" `
   -H "Content-Type: application/json" `
-  -d '{"query":"Akbank mobil EFT ücreti ne kadar?","bank":"Akbank","category":"EFT","channel":"Mobile","currency":"TRY"}'
+  -d '{"query":"8.300 TL altı EFT ücreti ne kadar?","bank":"Banka A","category":"EFT","currency":"TRY"}'
 ```
 
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/compare" `
   -H "Content-Type: application/json" `
-  -d '{"query":"8.300 TL altı EFT","banks":["Akbank","Garanti BBVA"],"category":"EFT","currency":"TRY"}'
+  -d '{"query":"8.300 TL altı EFT","banks":["Banka A","Banka B"],"category":"EFT","currency":"TRY"}'
 ```
 
-## Değerlendirme Sonuçları (`bilge-hybrid`)
+## Değerlendirme Kaynakları (Ticari Tarife PDF'leri)
 
-`data/evaluation/benchmark.json` (40 soruluk elle doğrulanmış benchmark v2) üzerinde [`data/evaluation/results/bilge-hybrid.json`](./data/evaluation/results/bilge-hybrid.json) raporu:
+Değerlendirmede iki bankanın resmi **ticari müşteri** tarife PDF'i (bireysel tarifeler değildir) kullanılmıştır. Telif ve yeniden dağıtım koşulları nedeniyle PDF dosyaları ve banka adları depoda paylaşılmaz; yalnızca doğrulama için SHA-256 özetleri verilmiştir:
 
-| Metrik | Sonuç |
-|---|---:|
-| Hit@5 | %94,9 (37/39 hedef kayıt) |
-| MRR | 0,772 |
-| Citation accuracy | %79,5 (31/39) |
-| Structured record accuracy | %64,1 (25/39) |
-| Retrieval latency | 2.034 ms ortalama |
-| Abstention accuracy | %100 (8/8 desteklenmeyen soru) |
+| Kaynak | Kapsam | SHA-256 |
+|---|---|---|
+| Banka A | Ticari müşteri ücret ve masraf tarifesi | `6eb54f7f551a1e49593d18130fe979c38d57a58ed77a924fcf1a335b3af53dd7` |
+| Banka B | Ticari ürün ve hizmet ücretleri tarifesi | `b0a65fd5f7e3d9d24f7ac8cf1c1212933502052e28e30a89d91c7e4916c7377a` |
+
+## Değerlendirme Sonuçları (`bilge-semantic` vs. `bilge-hybrid`)
+
+[`data/evaluation/benchmark.json`](./data/evaluation/benchmark.json) üzerinde [`data/evaluation/results/bilge-semantic.json`](./data/evaluation/results/bilge-semantic.json) ve [`data/evaluation/results/bilge-hybrid.json`](./data/evaluation/results/bilge-hybrid.json) raporları:
+
+- **Kapsam:** Yalnızca 2 bankanın **ticari müşteri** tarifeleri (bireysel tarifeler dahil değildir); benchmark'taki 28 benzersiz kayıt (toplam 39 hedef kayıt doğrulaması) ve 40 soru (25 tekli, 7 karşılaştırma, 8 cevapsız/kapsam dışı) üzerinden ölçülmüştür.
+
+| Metrik | `bilge-semantic` | `bilge-hybrid` |
+|---|---:|---:|
+| Hit@5 | %94,9 (37/39) | %94,9 (37/39) |
+| MRR | 0,654 | **0,772** |
+| Citation accuracy | %66,7 (26/39) | **%79,5 (31/39)** |
+| Structured record accuracy | %48,7 (19/39) | **%64,1 (25/39)** |
+| Retrieval latency | 2.293 ms ortalama | **2.034 ms ortalama** |
+| Abstention accuracy | %100 (8/8) | %100 (8/8) |
+
+Hibrit arama (`Bilge + BM25 + RRF`), aynı Hit@5 oranını korurken ilk sıradaki doğruluğu belirgin biçimde artırmıştır: MRR `0,654 → 0,772`, citation accuracy `%66,7 → %79,5`, structured record accuracy `%48,7 → %64,1`.
+
+### Hata Analizi ve Sınırlar
+
+- **İlk sıra doğruluğu vs. Hit@5:** Hit@5 %94,9 olsa da ilk sıradaki belge/sayfa doğruluğu %79,5, yapılandırılmış kayıt doğruluğu ise %64,1'dir. Raporlanan 14 başarısız hedef kaydın tamamında beklenen kayıt ilk sırada yer almamıştır (2 kayıt ilk beşe de girememiştir).
+- **Tutar dilimleri ve benzer satırlar:** Hataların büyük bölümü karşılaştırma sorularında ve EFT/havale tutar dilimi (ör. *8.300 TL altı / 8.300,01–399.000 TL arası*) sorularında görülmektedir. Aynı işlem başlığı altında benzer açıklamalı birden fazla satır bulunduğunda, ilk sırada yanlış dilim veya komşu tarife satırı seçilebilmektedir.
+- **Genelleme sınırı:** Sonuçlar yalnızca bu iki ticari tarife PDF'ine aittir; farklı banka, bireysel tarife veya yeni PDF formatlarına doğrudan genellenemez.
 
 Çalıştırmak için:
 
