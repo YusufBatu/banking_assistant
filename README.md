@@ -115,8 +115,8 @@ Gerçek tarife PDF'leri depoya dahil edilmez. Resmi kaynaktan indirdiğiniz PDF'
 
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/ingest" `
-  -F "file=@.\data\raw\banka_a.pdf" `
-  -F "bank_name=Banka A" `
+  -F "file=@.\data\raw\akbank.pdf" `
+  -F "bank_name=Akbank" `
   -F "document_version=v1" `
   -F "effective_date=2025-01-01"
 ```
@@ -136,23 +136,23 @@ curl.exe -X POST "http://127.0.0.1:8000/ingest" `
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/ask" `
   -H "Content-Type: application/json" `
-  -d '{"query":"8.300 TL altı EFT ücreti ne kadar?","bank":"Banka A","category":"EFT","currency":"TRY"}'
+  -d '{"query":"Akbank 8.300 TL altı EFT ücreti ne kadar?","bank":"Akbank","category":"EFT","currency":"TRY"}'
 ```
 
 ```powershell
 curl.exe -X POST "http://127.0.0.1:8000/compare" `
   -H "Content-Type: application/json" `
-  -d '{"query":"8.300 TL altı EFT","banks":["Banka A","Banka B"],"category":"EFT","currency":"TRY"}'
+  -d '{"query":"8.300 TL altı EFT","banks":["Akbank","Garanti BBVA"],"category":"EFT","currency":"TRY"}'
 ```
 
 ## Değerlendirme Kaynakları (Ticari Tarife PDF'leri)
 
-Değerlendirmede iki bankanın resmi **ticari müşteri** tarife PDF'i (bireysel tarifeler değildir) kullanılmıştır. Telif ve yeniden dağıtım koşulları nedeniyle PDF dosyaları ve banka adları depoda paylaşılmaz; yalnızca doğrulama için SHA-256 özetleri verilmiştir:
+Değerlendirmede **Akbank** ve **Garanti BBVA**'nın resmi **ticari müşteri** tarife PDF'leri (bireysel tarifeler değildir) kullanılmıştır. PDF dosyalarının kendileri yeniden dağıtım koşulları nedeniyle depoda paylaşılmaz; doğrulama için dosya adları, kaynak URL'leri ve SHA-256 özetleri aşağıdadır:
 
-| Kaynak | Kapsam | SHA-256 |
-|---|---|---|
-| Banka A | Ticari müşteri ücret ve masraf tarifesi | `6eb54f7f551a1e49593d18130fe979c38d57a58ed77a924fcf1a335b3af53dd7` |
-| Banka B | Ticari ürün ve hizmet ücretleri tarifesi | `b0a65fd5f7e3d9d24f7ac8cf1c1212933502052e28e30a89d91c7e4916c7377a` |
+| Banka | Dosya Adı | Kaynak URL | SHA-256 |
+|---|---|---|---|
+| Akbank | `Ticari Müşteri Ücret ve Masraf Kalemleri _ Akbank.pdf` | [akbank.com](https://www.akbank.com/ticari-musterilerden-alinabilecek-ucretler-ve-alt-kalemler) | `6eb54f7f551a1e49593d18130fe979c38d57a58ed77a924fcf1a335b3af53dd7` |
+| Garanti BBVA | `garantibbva-ticari-urun-hizmet-ucretleri.pdf` | [garantibbva.com.tr](https://www.garantibbva.com.tr/content/dam/public-website/pdf/urun-ve-hizmet-ucretleri/garantibbva-ticari-urun-hizmet-ucretleri.pdf) | `b0a65fd5f7e3d9d24f7ac8cf1c1212933502052e28e30a89d91c7e4916c7377a` |
 
 ## Değerlendirme Sonuçları (`bilge-semantic` vs. `bilge-hybrid`)
 
