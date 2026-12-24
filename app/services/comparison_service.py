@@ -311,6 +311,7 @@ class FeeComparisonService:
             document_id=selected.document_id,
             filename=selected.filename,
             page=selected.page,
+            section_path=selected.section_path,
             effective_date=selected.effective_date,
             source_updated_date=selected.source_updated_date,
         )

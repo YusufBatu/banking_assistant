@@ -33,6 +33,7 @@ def record_text(record: FinancialRecord) -> str:
         record.transaction_type,
         record.channel,
         _CHANNEL_SEARCH_TERMS.get((record.channel or "").casefold()),
+        record.section_path,
     ]
     searchable_context = " ".join(value for value in context if value)
     return f"{searchable_context}\n{content}" if searchable_context else content

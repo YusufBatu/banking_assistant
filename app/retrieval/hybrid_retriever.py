@@ -8,6 +8,7 @@ from app.ingestion.schemas import FinancialRecord
 from app.retrieval.bm25_index import BM25Index
 from app.retrieval.reranker import CandidateReranker
 from app.retrieval.vector_store import ChromaVectorStore
+from app.services.tariff_matching import expand_bm25_query
 
 
 class RankedCandidate(Protocol):
@@ -167,7 +168,7 @@ class HybridRetriever:
             **filters,
         )
         keyword_results = self.bm25_index.search(
-            query,
+            expand_bm25_query(query),
             limit=candidate_limit,
             **filters,
         )

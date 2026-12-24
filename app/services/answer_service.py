@@ -64,6 +64,7 @@ class AnswerSource(BaseModel):
     document_id: str
     filename: str
     page: int
+    section_path: Optional[str] = None
     effective_date: Optional[str] = None
     source_updated_date: Optional[str] = None
 
@@ -409,6 +410,7 @@ class DeterministicAnswerService:
             document_id=selected.document_id,
             filename=selected.filename,
             page=selected.page,
+            section_path=selected.section_path,
             effective_date=selected.effective_date,
             source_updated_date=selected.source_updated_date,
         )

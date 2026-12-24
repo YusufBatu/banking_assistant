@@ -102,6 +102,7 @@ async def search(request: Request, payload: SearchRequest) -> SearchResponse:
             document_id=record.document_id,
             filename=record.filename,
             page=record.page,
+            section_path=record.section_path,
             effective_date=record.effective_date,
             source_updated_date=record.source_updated_date,
         )

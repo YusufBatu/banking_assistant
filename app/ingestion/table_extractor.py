@@ -135,6 +135,74 @@ def _section_channels(text: str) -> Optional[Tuple[str, ...]]:
     return None
 
 
+def _heading_code(text: str) -> Optional[str]:
+    match = re.match(r"^\s*(\d+(?:\.\d{1,2})*)\.?(?=\s|$)", text)
+    if not match:
+        return None
+    code = match.group(1)
+    if re.match(r"^\s*\d{1,2}[./]\d{1,2}[./]\d{4}", text):
+        return None
+    return code
+
+
+def _clean_heading_title(text: str) -> str:
+    cleaned = re.sub(r"^\s*\d+(?:\.\d+)*\.?\s*", "", text).strip()
+    return re.sub(r"\(\d+\)\s*$", "", cleaned).strip() or text.strip()
+
+
+def _is_heading_noise(text: str) -> bool:
+    if len(text) > 160:
+        return True
+    if text.startswith("*"):
+        return True
+    return bool(
+        re.match(
+            r"^(?:TİCARİ MÜŞTERİLERDEN ALINABİLECEK|BSMV\s+hariç|Not:|Açıklama\b)",
+            text,
+            re.IGNORECASE,
+        )
+    )
+
+
+def _update_heading_stack(
+    stack: List[Tuple[Optional[str], str]],
+    description: str,
+    explicit_code: Optional[str] = None,
+) -> None:
+    if _is_heading_noise(description):
+        return
+    code = explicit_code or _heading_code(description)
+    title = _clean_heading_title(description)
+    if not title:
+        return
+    if code is not None:
+        while stack and (
+            stack[-1][0] is None or not code.startswith(f"{stack[-1][0]}.")
+        ):
+            stack.pop()
+        stack.append((code, title))
+        return
+    while stack and stack[-1][0] is None:
+        stack.pop()
+    stack.append((None, title))
+
+
+def _section_context(
+    stack: List[Tuple[Optional[str], str]],
+    row_code: Optional[str],
+) -> Tuple[Optional[str], Optional[str]]:
+    if not stack:
+        return None, None
+    active = [
+        (code, title)
+        for code, title in stack
+        if code is None or row_code is None or (row_code != code and row_code.startswith(f"{code}."))
+    ]
+    if not active:
+        return None, None
+    return active[-1][1], " > ".join(title for _, title in active)
+
+
 def _section_code(text: str) -> Optional[str]:
     match = re.match(r"\s*(\d+(?:\.\d{1,2})+)(?![\d.,])", text)
     return match.group(1) if match else None
@@ -229,6 +297,7 @@ def extract_tables_as_records(
     section_category_code: Optional[str] = None
     section_channels: Optional[Tuple[str, ...]] = None
     section_channel_code: Optional[str] = None
+    heading_stack: List[Tuple[Optional[str], str]] = []
     previous_table_width: Optional[int] = None
     for page_idx, table in page_tables:
         if not table:
@@ -239,6 +308,7 @@ def extract_tables_as_records(
             section_category_code = None
             section_channels = None
             section_channel_code = None
+            heading_stack = []
         previous_table_width = width
         table_columns = _column_map(table)
         if table_columns:
@@ -274,10 +344,13 @@ def extract_tables_as_records(
                     and record.channel == (section_channels[0] if section_channels else None)
                     for record in records
                 ):
+                    sec_title, sec_path = _section_context(heading_stack, _heading_code(description))
                     record = FinancialRecord(
                         bank=bank,
                         category=section_category,
                         channel=section_channels[0] if section_channels else None,
+                        section_title=sec_title,
+                        section_path=sec_path,
                         description=description,
                         currency=currency,
                         minimum_fee=fee,
@@ -388,6 +461,7 @@ def extract_tables_as_records(
                 re.search(r"\b(ücretsiz|ücret alınmaz|ücret alınmayacaktır)\b", raw_text, re.IGNORECASE)
             )
             if not has_price and not explicitly_free:
+                _update_heading_stack(heading_stack, description, row_code)
                 category = _section_category(description)
                 if category:
                     section_category = category
@@ -398,6 +472,7 @@ def extract_tables_as_records(
                     section_channel_code = row_code
                 continue
 
+            sec_title, sec_path = _section_context(heading_stack, row_code or _heading_code(description))
             conditions = _cell(cleaned, columns, "conditions") or None
             source_updated_date = _source_date(
                 _cell(cleaned, columns, "source_updated_date")
@@ -407,6 +482,8 @@ def extract_tables_as_records(
                     bank=bank,
                     category=section_category,
                     channel=section_channels[0] if section_channels else None,
+                    section_title=sec_title,
+                    section_path=sec_path,
                     description=description,
                     fee=None if has_bounds else minimum_fee,
                     currency=currency,

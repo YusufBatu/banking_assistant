@@ -1,8 +1,59 @@
 from decimal import Decimal
 import re
-from typing import Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 TariffTier = Tuple[Optional[Decimal], Optional[Decimal], bool]
+
+# Configurable map of canonical intent/product keys -> (query triggers, BM25 expansion terms).
+DISTINCTIVE_TERM_GROUPS: Dict[str, Tuple[Tuple[str, ...], str]] = {
+    "outgoing": (("giden", "gönderilen", "gönderme", "gonderilen", "gonderme"), "giden gönderilen"),
+    "incoming": (("gelen", "alınan", "alinan"), "gelen"),
+    "mobile": (("mobil", "mobile", "cep"), "mobil mobile"),
+    "internet": (("internet", "web", "dijital", "online"), "internet web"),
+    "branch": (("şube", "sube", "gişe", "gise", "branch"), "şube diğer kanallar"),
+    "atm": (("atm", "paramatik"), "atm"),
+    "eft": (("eft", "elektronik fon transfer"), "eft elektronik fon transferi"),
+    "havale": (("havale",), "havale"),
+    "fast": (("fast",), "fast"),
+    "project_finance": (
+        ("proje finansman", "satın alım", "birleşme", "özelleştirme", "yapılandırılmış finansman"),
+        "proje finansmanı yapılandırılmış finansman",
+    ),
+    "standard_credit": (
+        ("nakdi kredi", "ticari kredi", "kredi tahsis", "taahhüt", "yapılandırma", "temdit"),
+        "kredi tahsis ve kredi kullandırım kredi riski süreci",
+    ),
+}
+
+
+def extract_distinctive_terms(
+    query: str,
+    term_groups: Optional[Dict[str, Tuple[Tuple[str, ...], str]]] = None,
+) -> List[str]:
+    """Return canonical expansion terms matching direction, channel, or product cues in query."""
+    groups = term_groups or DISTINCTIVE_TERM_GROUPS
+    lowered = query.casefold()
+    terms: List[str] = []
+    for triggers, expansion in groups.values():
+        if any(re.search(rf"(?<!\w){re.escape(trigger)}(?!\w)", lowered) for trigger in triggers):
+            for token in expansion.split():
+                if token not in terms:
+                    terms.append(token)
+    return terms
+
+
+def expand_bm25_query(
+    query: str,
+    term_groups: Optional[Dict[str, Tuple[Tuple[str, ...], str]]] = None,
+) -> str:
+    """Append distinctive canonical terms not already present in query for BM25 search."""
+    lowered = query.casefold()
+    additions = [
+        term
+        for term in extract_distinctive_terms(query, term_groups=term_groups)
+        if not re.search(rf"(?<!\w){re.escape(term)}(?!\w)", lowered)
+    ]
+    return f"{query} {' '.join(additions)}" if additions else query
 
 _TARIFF_AMOUNT_PATTERN = re.compile(
     r"(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?![\d.,])"

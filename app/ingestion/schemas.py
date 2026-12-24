@@ -10,6 +10,8 @@ class FinancialRecord(BaseModel):
     category: Optional[str] = None
     transaction_type: Optional[str] = None
     channel: Optional[str] = None
+    section_title: Optional[str] = None
+    section_path: Optional[str] = None
     description: str
     fee: Optional[Decimal] = None
     currency: Optional[str] = None
