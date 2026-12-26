@@ -1,5 +1,6 @@
 import csv
 import statistics
+import subprocess
 import time
 from pathlib import Path
 from typing import Any, List, Mapping, Optional, Protocol, Sequence
@@ -70,6 +71,18 @@ def _evidence(result: SearchResult, rank: int) -> RetrievedEvidence:
     )
 
 
+def _git_commit_hash() -> Optional[str]:
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        return out or None
+    except Exception:
+        return None
+
+
 def evaluate(
     dataset: BenchmarkDataset,
     retriever: EvaluationRetriever,
@@ -90,6 +103,8 @@ def evaluate(
     structured_count = 0
     unsupported_count = 0
     correct_abstentions = 0
+    status_counts = {"answered": 0, "not_found": 0, "needs_clarification": 0}
+    answerable_clarification_count = 0
 
     for case in dataset.cases:
         if case.kind == "unsupported":
@@ -98,8 +113,12 @@ def evaluate(
             latency_ms = (time.perf_counter() - started) * 1000
             latencies.append(latency_ms)
             abstained: Optional[bool] = None
+            ans_status: Optional[str] = None
             if answerer is not None:
-                abstained = answerer.answer(case.query).status != "answered"
+                ans_status = answerer.answer(case.query).status
+                if ans_status in status_counts:
+                    status_counts[ans_status] += 1
+                abstained = ans_status != "answered"
                 unsupported_count += 1
                 correct_abstentions += int(abstained)
             results.append(
@@ -113,6 +132,7 @@ def evaluate(
                     latency_ms=latency_ms,
                     abstained=abstained,
                     abstention_correct=abstained if answerer is not None else None,
+                    answer_status=ans_status,
                 )
             )
             continue
@@ -141,6 +161,14 @@ def evaluate(
                 expected,
                 ranked[0],
             )
+            target_status: Optional[str] = None
+            if answerer is not None:
+                target_status = answerer.answer(case.query).status
+                if target_status in status_counts:
+                    status_counts[target_status] += 1
+                if target_status == "needs_clarification":
+                    answerable_clarification_count += 1
+                    structured_correct = False
             expected_targets += 1
             hit_count += int(bool(matching_ranks))
             reciprocal_ranks.append(reciprocal_rank)
@@ -161,6 +189,7 @@ def evaluate(
                     reciprocal_rank=reciprocal_rank,
                     citation_correct=citation_correct,
                     structured_record_correct=structured_correct,
+                    answer_status=target_status,
                 )
             )
 
@@ -177,6 +206,7 @@ def evaluate(
             and result.structured_record_correct
         )
     ]
+    total_status_checks = sum(status_counts.values())
     metrics = EvaluationMetrics(
         case_count=len(dataset.cases),
         answerable_case_count=sum(case.kind != "unsupported" for case in dataset.cases),
@@ -190,10 +220,17 @@ def evaluate(
         abstention_accuracy=(
             correct_abstentions / unsupported_count if unsupported_count else None
         ),
+        answered_rate=(status_counts["answered"] / total_status_checks if total_status_checks else None),
+        not_found_rate=(status_counts["not_found"] / total_status_checks if total_status_checks else None),
+        needs_clarification_rate=(
+            status_counts["needs_clarification"] / total_status_checks if total_status_checks else None
+        ),
+        answerable_clarification_count=answerable_clarification_count,
     )
     return EvaluationReport(
         experiment=experiment,
         dataset_version=dataset.version,
+        commit_hash=_git_commit_hash(),
         metrics=metrics,
         results=results,
         failures=failures,

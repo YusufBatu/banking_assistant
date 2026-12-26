@@ -16,6 +16,8 @@ from app.services.tariff_matching import (
     amount_is_in_tier,
     extract_query_amount,
     extract_tier_band,
+    format_section_options,
+    normalize_record_label,
 )
 
 NOT_FOUND_MESSAGE = "Bu bilgi mevcut tarifelerde bulunamadı."
@@ -304,23 +306,15 @@ class DeterministicAnswerService:
             return self._not_found(requested_bank, requested_category, requested_channel)
 
         selected = eligible[0]
+        selected_label = normalize_record_label(selected.description)
         selected_document_records = [
             record
             for record in eligible
             if record.bank == selected.bank
             and record.document_id == selected.document_id
-            and record.category == selected.category
+            and (requested_category is None or record.category == selected.category)
             and (requested_channel is None or record.channel == requested_channel)
-            and re.sub(
-                r"^\s*\d+(?:\.\d+)+\s*",
-                "",
-                record.description,
-            ).casefold()
-            == re.sub(
-                r"^\s*\d+(?:\.\d+)+\s*",
-                "",
-                selected.description,
-            ).casefold()
+            and normalize_record_label(record.description) == selected_label
         ]
         currencies = {
             record.currency
@@ -334,7 +328,7 @@ class DeterministicAnswerService:
                 "Lütfen para birimini belirtin.",
                 selected.bank,
                 selected.category,
-                selected.channel,
+                requested_channel,
             )
 
         tier_records = [
@@ -397,14 +391,24 @@ class DeterministicAnswerService:
                 for record in matching_tiers
             }
             if not matching_tiers or len(signatures) > 1:
+                options = format_section_options(matching_tiers) if matching_tiers else ""
+                suffix = f" Seçenekler: {options}" if options else ""
                 return self._needs_clarification(
                     "Belirtilen tutar tek bir tarife dilimiyle eşleştirilemedi. "
-                    "Lütfen işlem tutarını veya tarife aralığını kontrol edin.",
+                    f"Lütfen işlem tutarını veya tarife aralığını kontrol edin.{suffix}",
                     selected.bank,
                     selected.category,
                     selected.channel,
                 )
             selected = matching_tiers[0]
+        elif len({self._fee_signature(record) for record in selected_document_records}) > 1:
+            options = format_section_options(selected_document_records)
+            return self._needs_clarification(
+                f"Aynı etiketli birden fazla bölüm bulundu; lütfen bölümü belirtin: {options}",
+                selected.bank,
+                selected.category,
+                requested_channel,
+            )
 
         source = AnswerSource(
             document_id=selected.document_id,

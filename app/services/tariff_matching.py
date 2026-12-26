@@ -1,6 +1,8 @@
 from decimal import Decimal
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from app.ingestion.schemas import FinancialRecord
 
 TariffTier = Tuple[Optional[Decimal], Optional[Decimal], bool]
 
@@ -54,6 +56,17 @@ def expand_bm25_query(
         if not re.search(rf"(?<!\w){re.escape(term)}(?!\w)", lowered)
     ]
     return f"{query} {' '.join(additions)}" if additions else query
+
+
+def normalize_record_label(description: str) -> str:
+    """Strip hierarchical section numbering to compare record labels."""
+    return re.sub(r"^\s*\d+(?:\.\d+)+\.?\s*", "", description).strip().casefold()
+
+
+def format_section_options(records: Sequence[FinancialRecord]) -> str:
+    """Format distinct section_path options for clarification messages."""
+    options = sorted({(r.section_path or r.description).strip() for r in records if (r.section_path or r.description).strip()})
+    return "; ".join(options)
 
 _TARIFF_AMOUNT_PATTERN = re.compile(
     r"(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)(?![\d.,])"

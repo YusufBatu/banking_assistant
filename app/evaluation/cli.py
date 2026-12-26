@@ -102,7 +102,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--experiment",
-        choices=("baseline-semantic", "bilge-semantic", "bilge-hybrid"),
+        choices=("baseline-semantic", "bilge-semantic", "bilge-hybrid", "bilge-hybrid-v2"),
         required=True,
     )
     parser.add_argument("--dataset", type=Path, default=Path("data/evaluation/benchmark.json"))
@@ -130,7 +130,7 @@ def main() -> None:
             persist_directory=Path(temp_dir),
             collection_name="benchmark_records",
         )
-        if args.experiment == "bilge-hybrid":
+        if args.experiment in ("bilge-hybrid", "bilge-hybrid-v2"):
             retriever = HybridRetriever(vector_store, BM25Index())
             index_records = retriever.index_records
         else:

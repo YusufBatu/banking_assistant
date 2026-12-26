@@ -110,6 +110,7 @@ class EvaluationTargetResult(BaseModel):
     structured_record_correct: Optional[bool] = None
     abstained: Optional[bool] = None
     abstention_correct: Optional[bool] = None
+    answer_status: Optional[Literal["answered", "not_found", "needs_clarification"]] = None
 
 
 class EvaluationMetrics(BaseModel):
@@ -123,11 +124,16 @@ class EvaluationMetrics(BaseModel):
     structured_record_accuracy: float
     retrieval_latency_ms: float
     abstention_accuracy: Optional[float] = None
+    answered_rate: Optional[float] = None
+    not_found_rate: Optional[float] = None
+    needs_clarification_rate: Optional[float] = None
+    answerable_clarification_count: int = 0
 
 
 class EvaluationReport(BaseModel):
     experiment: str
     dataset_version: int
+    commit_hash: Optional[str] = None
     metrics: EvaluationMetrics
     results: List[EvaluationTargetResult]
     failures: List[EvaluationTargetResult]

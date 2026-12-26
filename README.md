@@ -154,33 +154,32 @@ Değerlendirmede **Akbank** ve **Garanti BBVA**'nın resmi **ticari müşteri** 
 | Akbank | `Ticari Müşteri Ücret ve Masraf Kalemleri _ Akbank.pdf` | [akbank.com](https://www.akbank.com/ticari-musterilerden-alinabilecek-ucretler-ve-alt-kalemler) | `6eb54f7f551a1e49593d18130fe979c38d57a58ed77a924fcf1a335b3af53dd7` |
 | Garanti BBVA | `garantibbva-ticari-urun-hizmet-ucretleri.pdf` | [garantibbva.com.tr](https://www.garantibbva.com.tr/content/dam/public-website/pdf/urun-ve-hizmet-ucretleri/garantibbva-ticari-urun-hizmet-ucretleri.pdf) | `b0a65fd5f7e3d9d24f7ac8cf1c1212933502052e28e30a89d91c7e4916c7377a` |
 
-## Değerlendirme Sonuçları (`bilge-semantic` vs. `bilge-hybrid`)
+## Değerlendirme Sonuçları (Baseline → `bilge-hybrid-v2`)
 
-[`data/evaluation/benchmark.json`](./data/evaluation/benchmark.json) üzerinde [`data/evaluation/results/bilge-semantic.json`](./data/evaluation/results/bilge-semantic.json) ve [`data/evaluation/results/bilge-hybrid.json`](./data/evaluation/results/bilge-hybrid.json) raporları:
+[`data/evaluation/benchmark.json`](./data/evaluation/benchmark.json) üzerinde [`baseline-bilge-semantic.json`](./data/evaluation/results/baseline-bilge-semantic.json), [`baseline-bilge-hybrid.json`](./data/evaluation/results/baseline-bilge-hybrid.json) ve [`bilge-hybrid-v2.json`](./data/evaluation/results/bilge-hybrid-v2.json) raporları:
 
-- **Kapsam:** Yalnızca 2 bankanın **ticari müşteri** tarifeleri (bireysel tarifeler dahil değildir); benchmark'taki 28 benzersiz kayıt (toplam 39 hedef kayıt doğrulaması) ve 40 soru (25 tekli, 7 karşılaştırma, 8 cevapsız/kapsam dışı) üzerinden ölçülmüştür.
+- **Kapsam:** Yalnızca 2 bankanın **ticari müşteri** tarifeleri (bireysel tarifeler dahil değildir); benchmark'taki 28 benzersiz kayıt (toplam 39 hedef kayıt doğrulaması) ve 40 soru (25 tekli, 7 karşılaştırma, 8 cevapsız/kapsam dışı) üzerinden ölçülmüştür. [`data/evaluation/benchmark_holdout.json`](./data/evaluation/benchmark_holdout.json) boş şablon olarak hazırdır ve henüz doldurulup çalıştırılmamıştır.
 
-| Metrik | `bilge-semantic` | `bilge-hybrid` |
-|---|---:|---:|
-| Hit@5 | %94,9 (37/39) | %94,9 (37/39) |
-| MRR | 0,654 | **0,772** |
-| Citation accuracy | %66,7 (26/39) | **%79,5 (31/39)** |
-| Structured record accuracy | %48,7 (19/39) | **%64,1 (25/39)** |
-| Retrieval latency | 2.293 ms ortalama | **2.034 ms ortalama** |
-| Abstention accuracy | %100 (8/8) | %100 (8/8) |
-
-Hibrit arama (`Bilge + BM25 + RRF`), aynı Hit@5 oranını korurken ilk sıradaki doğruluğu belirgin biçimde artırmıştır: MRR `0,654 → 0,772`, citation accuracy `%66,7 → %79,5`, structured record accuracy `%48,7 → %64,1`.
+| Metrik | `bilge-semantic` (baseline) | `bilge-hybrid` (baseline) | `bilge-hybrid-v2` |
+|---|---:|---:|---:|
+| Hit@5 | %94,9 (37/39) | %94,9 (37/39) | %94,9 (37/39) |
+| MRR | 0,654 | **0,772** | 0,698 |
+| Citation accuracy | %66,7 (26/39) | **%79,5 (31/39)** | %76,9 (30/39) |
+| Structured record accuracy | %48,7 (19/39) | **%64,1 (25/39)** | %41,0 (16/39) |
+| Retrieval latency | 2.293 ms | **2.034 ms** | 2.374 ms |
+| Abstention accuracy | %100 (8/8) | %100 (8/8) | %100 (8/8) |
+| `answered` / `not_found` / `needs_clarification` | — | — | %12,8 / %40,4 / %46,8 |
 
 ### Hata Analizi ve Sınırlar
 
-- **İlk sıra doğruluğu vs. Hit@5:** Hit@5 %94,9 olsa da ilk sıradaki belge/sayfa doğruluğu %79,5, yapılandırılmış kayıt doğruluğu ise %64,1'dir. Raporlanan 14 başarısız hedef kaydın tamamında beklenen kayıt ilk sırada yer almamıştır (2 kayıt ilk beşe de girememiştir).
-- **Tutar dilimleri ve benzer satırlar:** Hataların büyük bölümü karşılaştırma sorularında ve EFT/havale tutar dilimi (ör. *8.300 TL altı / 8.300,01–399.000 TL arası*) sorularında görülmektedir. Aynı işlem başlığı altında benzer açıklamalı birden fazla satır bulunduğunda, ilk sırada yanlış dilim veya komşu tarife satırı seçilebilmektedir.
+- **Kök neden (üst başlık bağlamı kaybı):** Baseline `bilge-hybrid` raporundaki 14 hatanın 12'sinde sistem doğru dilim veya madde etiketini bulmuş, ancak kayıtta üst başlık bağlamı (`section_path`) olmadığı için yanlış bölümdeki kopyasını (ör. `4.3.1.1.1` Mobil EFT yerine `4.3.2.3.1` Diğer Kanallar Havale; `1.1.1.1` Kredi Tahsis yerine `6.1.1` Proje Finansmanı Kredi Tahsis; EFT yerine aynı sayfadaki Havale dilimi) ilk sıraya koymuştur.
+- **v2 iyileştirmesi ve dürüst belirsizlik etkisi:** `section_path` çıkarımı, ayırt edici terim genişletmesi ve belirsizlik denetimi sonrasında çapraz bölüm/ürün karışıklıkları (`1.1.1.1` vs `6.1.1`, `1.3.2.2` vs `6.2.3`, gelen/gönderilen transfer, Garanti `havale-*`) giderilmiştir. Buna karşın `bilge-hybrid-v2` çalıştırmasında `structured_record_accuracy` %41,0 ölçülmüştür; çünkü benchmark'taki kanal belirtmeyen EFT/havale/FAST sorularında sistem tahmin yürütmek yerine `needs_clarification` döndürmüş (`22` answerable netleştirme) ve değerlendirme kuralı gereği answerable sorudaki `needs_clarification` başarısız sayılmıştır.
 - **Genelleme sınırı:** Sonuçlar yalnızca bu iki ticari tarife PDF'ine aittir; farklı banka, bireysel tarife veya yeni PDF formatlarına doğrudan genellenemez.
 
 Çalıştırmak için:
 
 ```powershell
-python -m app.evaluation --experiment bilge-hybrid --output reports/bilge-hybrid.json
+python -m app.evaluation --experiment bilge-hybrid-v2 --output data/evaluation/results/bilge-hybrid-v2.json
 ```
 
 ## Testler

@@ -13,6 +13,8 @@ from app.services.tariff_matching import (
     amount_is_in_tier,
     extract_query_amount,
     extract_tier_band,
+    format_section_options,
+    normalize_record_label,
 )
 
 
@@ -291,6 +293,8 @@ class FeeComparisonService:
                     for record in matching_tiers
                 }
                 if not matching_tiers or len(fee_signatures) > 1:
+                    options = format_section_options(matching_tiers) if matching_tiers else ""
+                    suffix = f" Seçenekler: {options}" if options else ""
                     return (
                         BankFeeEvidence(
                             bank=bank,
@@ -300,12 +304,45 @@ class FeeComparisonService:
                             description=selected.description,
                             reason=(
                                 "Belirtilen tutar için tek bir ücret kaydı seçilemedi; "
-                                "kanal veya tarife koşulunu belirtin."
+                                f"kanal veya tarife koşulunu belirtin.{suffix}"
                             ),
                         ),
                         None,
                     )
                 selected = matching_tiers[0]
+
+        else:
+            same_label_records = [
+                record
+                for record in eligible
+                if record.document_id == selected.document_id
+                and (category is None or record.category == category)
+                and (channel is None or record.channel == channel)
+                and normalize_record_label(record.description)
+                == normalize_record_label(selected.description)
+            ]
+            same_label_signatures = {
+                (
+                    self._normalized_fee_values(record),
+                    record.currency,
+                    record.conditions,
+                    record.channel,
+                )
+                for record in same_label_records
+            }
+            if len(same_label_signatures) > 1:
+                options = format_section_options(same_label_records)
+                return (
+                    BankFeeEvidence(
+                        bank=bank,
+                        status="ambiguous",
+                        category=category,
+                        channel=channel,
+                        description=selected.description,
+                        reason=f"Aynı etiketli birden fazla bölüm bulundu; bölümü belirtin: {options}",
+                    ),
+                    None,
+                )
 
         source = AnswerSource(
             document_id=selected.document_id,
